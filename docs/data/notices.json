@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-27T22:22:23+09:00",
+ "generatedAt": "2026-12-28T08:46:09+09:00",
  "source": "서울시 청년안심주택 (soco.seoul.go.kr) 공개 공고",
  "recentDays": 60,
  "boardTotal": 605,
  "collectedCount": 8,
  "failedCount": 0,
- "skippedClosed": 69,
+ "skippedClosed": 61,
  "notices": [
   {
    "boardId": 6954,
@@ -222,8 +222,8 @@
     }
    ],
    "image": "images/home_20000603.jpg",
-   "views": 21861,
-   "collectedAt": "2026-12-27T22:22:09+09:00"
+   "views": 25397,
+   "collectedAt": "2026-12-28T08:45:55+09:00"
   },
   {
    "boardId": 6953,
@@ -433,8 +433,8 @@
     }
    ],
    "image": "images/home_20000597.jpg",
-   "views": 17744,
-   "collectedAt": "2026-12-27T22:22:11+09:00"
+   "views": 20729,
+   "collectedAt": "2026-12-28T08:45:57+09:00"
   },
   {
    "boardId": 6952,
@@ -681,8 +681,8 @@
     }
    ],
    "image": "images/home_20000573.jpg",
-   "views": 18716,
-   "collectedAt": "2026-12-27T22:22:13+09:00"
+   "views": 21042,
+   "collectedAt": "2026-12-28T08:45:59+09:00"
   },
   {
    "boardId": 6951,
@@ -838,8 +838,8 @@
     }
    ],
    "image": "images/home_20000436.jpg",
-   "views": 17324,
-   "collectedAt": "2026-12-27T22:22:15+09:00"
+   "views": 20389,
+   "collectedAt": "2026-12-28T08:46:01+09:00"
   },
   {
    "boardId": 6950,
@@ -1189,8 +1189,8 @@
     }
    ],
    "image": "images/home_20000531.jpg",
-   "views": 18507,
-   "collectedAt": "2026-12-27T22:22:17+09:00"
+   "views": 21701,
+   "collectedAt": "2026-12-28T08:46:03+09:00"
   },
   {
    "boardId": 6949,
@@ -1362,8 +1362,8 @@
     }
    ],
    "image": "images/home_20000357.jpg",
-   "views": 17428,
-   "collectedAt": "2026-12-27T22:22:19+09:00"
+   "views": 20670,
+   "collectedAt": "2026-12-28T08:46:05+09:00"
   },
   {
    "boardId": 6948,
@@ -1556,8 +1556,8 @@
     }
    ],
    "image": "images/home_20000588.jpg",
-   "views": 15642,
-   "collectedAt": "2026-12-27T22:22:21+09:00"
+   "views": 18174,
+   "collectedAt": "2026-12-28T08:46:07+09:00"
   },
   {
    "boardId": 6947,
@@ -1797,8 +1797,8 @@
     }
    ],
    "image": "images/home_20000364.jpg",
-   "views": 18872,
-   "collectedAt": "2026-12-27T22:22:23+09:00"
+   "views": 22079,
+   "collectedAt": "2026-12-28T08:46:09+09:00"
   }
  ]
 }
