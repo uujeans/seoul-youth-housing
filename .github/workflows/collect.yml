@@ -1,0 +1,73 @@
+name: collect
+
+# 한국시간 기준 매일 08:17, 20:17 (12시간 간격)
+# UTC 변환: KST 08:17 = UTC 23:17(전날), KST 20:17 = UTC 11:17
+on:
+  schedule:
+    - cron: '17 23 * * *'
+    - cron: '17 11 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - '.github/workflows/collect.yml'
+      - 'package.json'
+      - 'package-lock.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: 의존성 설치
+        run: npm ci
+
+      - name: 접속 사전 점검 (목록/상세/PDF/사진)
+        run: node scripts/preflight.mjs
+
+      - name: 공고 수집
+        run: node scripts/collect.mjs
+
+      - name: 결과 커밋
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs/data docs/images
+          if git diff --cached --quiet; then
+            echo "변경 없음 — heartbeat 만 기록"
+          fi
+          git commit -m "chore: 공고 수집 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST')" --allow-empty
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && break
+            echo "재시도 $i"; sleep 5
+          done
+
+  # 저장소가 60일간 조용해도 schedule 이 비활성화되지 않도록 워크플로를 다시 켠다.
+  keepalive:
+    runs-on: ubuntu-latest
+    needs: collect
+    if: always()
+    permissions:
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: 워크플로 활성 상태 유지
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/collect.yml/enable" || true

@@ -1,0 +1,1804 @@
+{
+ "generatedAt": "2026-12-27T21:54:24+09:00",
+ "source": "서울시 청년안심주택 (soco.seoul.go.kr) 공개 공고",
+ "recentDays": 60,
+ "boardTotal": 605,
+ "collectedCount": 8,
+ "failedCount": 0,
+ "skippedClosed": 69,
+ "notices": [
+  {
+   "boardId": 6954,
+   "title": "[민간임대] 상봉역 상봉생활 추가모집공고",
+   "complexName": "상봉역 상봉생활",
+   "gu": "중랑구",
+   "kind": "민간",
+   "round": "추가",
+   "operator": "(주)상봉대한제42호위탁관리부동산투자회사",
+   "noticeDate": "2026-12-24",
+   "applyStart": "2026-12-28T09:00:00+09:00",
+   "applyEnd": "2026-12-29T18:00:00+09:00",
+   "applyEndSource": "content",
+   "applyPeriodText": "■청약신청 : ‘26. 12. 28. (월) 09:00 ~ 12. 29. (화) 18:00",
+   "schedule": [
+    {
+     "label": "모집공고",
+     "value": "‘26. 12. 24. (목)"
+    },
+    {
+     "label": "청약신청",
+     "value": "‘26. 12. 28. (월) 09:00 ~ 12. 29. (화) 18:00"
+    },
+    {
+     "label": "서류심사 대상자 발표",
+     "value": "‘26. 12. 30. (수) 15:00"
+    },
+    {
+     "label": "서류사본제출(이메일)",
+     "value": "‘26. 12. 30. (수) ~ 27. 01. 05. (화)"
+    },
+    {
+     "label": "계약체결 및 원본서류제출",
+     "value": "‘27. 01. 02. (토) ~ 01. 09. (토)"
+    }
+   ],
+   "supplyInfo": "총 299세대 중 금회 추가모집 공공지원민간임대 22세대 (일반공급 22세대)",
+   "eligibility": [],
+   "pdfEligibility": [
+    "만 19세 이상 39세 이하",
+    "무주택 요건 충족 (세대원 전원)",
+    "자동차가액 4,542만원 이내"
+   ],
+   "pdfParsed": true,
+   "tenantTypes": [
+    "청년",
+    "신혼부부"
+   ],
+   "applyLink": "https://naver.me/FDcgkPiy",
+   "noticeUrl": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6954&menuNo=400008",
+   "attachments": [
+    {
+     "name": "민간_261224_상봉역_상봉생활_청년안심주택 추가모집공고문.pdf",
+     "url": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=e6e0e19f921d4a4882b944fb593e41f7&fileSn=1",
+     "ext": "pdf"
+    }
+   ],
+   "pdfUrl": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=e6e0e19f921d4a4882b944fb593e41f7&fileSn=1",
+   "depositRatio": {
+    "ratios": [
+     30,
+     50,
+     70
+    ],
+    "note": "공고문 임대조건표 기준"
+   },
+   "homeCode": "20000603",
+   "homeUrl": "https://soco.seoul.go.kr/youth/pgm/home/yohome/view.do?menuNo=400002&homeCode=20000603",
+   "homeAddress": "서울 중랑구 상봉동 116-49 상봉생활",
+   "subway": "7호선, 경의중앙선, 경춘선 상봉역 6번출구 285m, 도보 4분",
+   "homeInfo": {
+    "주소": "서울 중랑구 상봉동 116-49 상봉생활",
+    "주택명": "상봉역 상봉생활",
+    "규모": "총 299 세대 (공공임대 121 세대, 공공지원민간임대 178 세대)",
+    "시행사": "㈜상봉대한제42호위탁관리부동산투자회사",
+    "시공사": "유호산업개발(주)",
+    "최초모집공고일": "2026-07-07",
+    "입주(예정)일": "2026-07-27",
+    "대표전화": "070-4119-0311",
+    "홈페이지": "https://sangbonglife.co.kr"
+   },
+   "rentGroups": [
+    {
+     "supplyType": "특별공급",
+     "totalUnits": 36,
+     "units": [
+      {
+       "roomType": "원룸",
+       "areaType": "25타입(20.20)",
+       "areaM2": 20.2,
+       "eligibility": "청년",
+       "units": 24,
+       "deposit": 140000000,
+       "rent": 240000,
+       "maintenance": 50859
+      },
+      {
+       "roomType": "1.5룸",
+       "areaType": "54타입(43.61)",
+       "areaM2": 43.61,
+       "eligibility": "청년, 신혼부부",
+       "units": 6,
+       "deposit": 251900000,
+       "rent": 380000,
+       "maintenance": 98098
+      },
+      {
+       "roomType": "1.5룸",
+       "areaType": "57타입(39.66)",
+       "areaM2": 39.66,
+       "eligibility": "청년, 신혼부부",
+       "units": 2,
+       "deposit": 229400000,
+       "rent": 350000,
+       "maintenance": 107320
+      },
+      {
+       "roomType": "2룸",
+       "areaType": "65타입(44.46)",
+       "areaM2": 44.46,
+       "eligibility": "청년, 신혼부부",
+       "units": 2,
+       "deposit": 257400000,
+       "rent": 390000,
+       "maintenance": 109405
+      },
+      {
+       "roomType": "3룸",
+       "areaType": "84A타입(59.97)",
+       "areaM2": 59.97,
+       "eligibility": "청년, 신혼부부",
+       "units": 1,
+       "deposit": 318800000,
+       "rent": 470000,
+       "maintenance": 146066
+      },
+      {
+       "roomType": "3룸",
+       "areaType": "84B타입(59.77)",
+       "areaM2": 59.77,
+       "eligibility": "청년, 신혼부부",
+       "units": 1,
+       "deposit": 318800000,
+       "rent": 470000,
+       "maintenance": 146558
+      }
+     ]
+    },
+    {
+     "supplyType": "일반공급",
+     "totalUnits": 142,
+     "units": [
+      {
+       "roomType": "원룸",
+       "areaType": "25타입(20.20)",
+       "areaM2": 20.2,
+       "eligibility": "청년",
+       "units": 24,
+       "deposit": 166200000,
+       "rent": 290000,
+       "maintenance": 50859
+      },
+      {
+       "roomType": "1.5룸",
+       "areaType": "54타입(43.61)",
+       "areaM2": 43.61,
+       "eligibility": "청년, 신혼부부",
+       "units": 55,
+       "deposit": 298900000,
+       "rent": 450000,
+       "maintenance": 98098
+      },
+      {
+       "roomType": "1.5룸",
+       "areaType": "57타입(39.66)",
+       "areaM2": 39.66,
+       "eligibility": "청년, 신혼부부",
+       "units": 14,
+       "deposit": 272400000,
+       "rent": 410000,
+       "maintenance": 107320
+      },
+      {
+       "roomType": "2룸",
+       "areaType": "65타입(44.46)",
+       "areaM2": 44.46,
+       "eligibility": "청년, 신혼부부",
+       "units": 15,
+       "deposit": 305700000,
+       "rent": 460000,
+       "maintenance": 109405
+      },
+      {
+       "roomType": "3룸",
+       "areaType": "84A타입(59.97)",
+       "areaM2": 59.97,
+       "eligibility": "청년, 신혼부부",
+       "units": 17,
+       "deposit": 378700000,
+       "rent": 560000,
+       "maintenance": 146066
+      },
+      {
+       "roomType": "3룸",
+       "areaType": "84B타입(59.77)",
+       "areaM2": 59.77,
+       "eligibility": "청년, 신혼부부",
+       "units": 17,
+       "deposit": 378700000,
+       "rent": 560000,
+       "maintenance": 146558
+      }
+     ]
+    }
+   ],
+   "image": "images/home_20000603.jpg",
+   "views": 21764,
+   "collectedAt": "2026-12-27T21:53:56+09:00"
+  },
+  {
+   "boardId": 6953,
+   "title": "[민간임대] 화랑대역 에이트플레이스 추가모집공고",
+   "complexName": "화랑대역 에이트플레이스",
+   "gu": "중랑구",
+   "kind": "민간",
+   "round": "추가",
+   "operator": "㈜대한묵동위탁관리부동산투자회사",
+   "noticeDate": "2026-12-24",
+   "applyStart": "2026-12-28T09:00:00+09:00",
+   "applyEnd": "2026-12-30T23:00:00+09:00",
+   "applyEndSource": "content",
+   "applyPeriodText": "■청약신청 : ‘26. 12. 28. (월) 09:00 ~ 12. 30. (수) 23:00",
+   "schedule": [
+    {
+     "label": "모집공고",
+     "value": "‘26. 12. 24. (목)"
+    },
+    {
+     "label": "청약신청",
+     "value": "‘26. 12. 28. (월) 09:00 ~ 12. 30. (수) 23:00"
+    },
+    {
+     "label": "서류심사 대상자 발표",
+     "value": "‘27. 01. 04. (월) 17:00"
+    }
+   ],
+   "supplyInfo": "총 724세대 중 금회 추가모집 공공지원민간임대 예비자 모집",
+   "eligibility": [],
+   "pdfEligibility": [
+    "만 19세 이상 39세 이하",
+    "무주택 요건 충족 (세대원 전원)",
+    "자동차가액 4,542만원 이내"
+   ],
+   "pdfParsed": true,
+   "tenantTypes": [
+    "청년",
+    "셰어형",
+    "신혼부부"
+   ],
+   "applyLink": "https://naver.me/xwoXWHSH",
+   "noticeUrl": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6953&menuNo=400008",
+   "attachments": [
+    {
+     "name": "민간_261224_화랑대역_에이트플레이스_청년안심주택 추가모집공고문.pdf",
+     "url": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=9c749ab6050c4f6ca52c10fc14b6132e&fileSn=1",
+     "ext": "pdf"
+    }
+   ],
+   "pdfUrl": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=9c749ab6050c4f6ca52c10fc14b6132e&fileSn=1",
+   "depositRatio": {
+    "ratios": [
+     30,
+     50,
+     70
+    ],
+    "note": "공고문 임대조건표 기준"
+   },
+   "homeCode": "20000597",
+   "homeUrl": "https://soco.seoul.go.kr/youth/pgm/home/yohome/view.do?menuNo=400002&homeCode=20000597",
+   "homeAddress": "서울 중랑구 신내로 267 에이트플레이스",
+   "subway": "6호선 화랑대역 6번출구 146m, 도보 2분",
+   "homeInfo": {
+    "주소": "서울 중랑구 신내로 267 에이트플레이스",
+    "주택명": "화랑대역 에이트플레이스",
+    "규모": "총 724 세대 (공공임대 253 세대, 공공지원민간임대 471 세대)",
+    "시행사": "㈜대한묵동위탁관리부동산투자회사",
+    "시공사": "㈜이랜드건설",
+    "최초모집공고일": "2026-05-26",
+    "입주(예정)일": "2026-07-04",
+    "대표전화": "02-3296-3598",
+    "홈페이지": "https://8-place.com/"
+   },
+   "rentGroups": [
+    {
+     "supplyType": "특별공급",
+     "totalUnits": 95,
+     "units": [
+      {
+       "roomType": "원룸",
+       "areaType": "18A",
+       "areaM2": 18,
+       "eligibility": "청년",
+       "units": 34,
+       "deposit": 109700000,
+       "rent": 160000,
+       "maintenance": 68000
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "20B",
+       "areaM2": 20,
+       "eligibility": "청년",
+       "units": 29,
+       "deposit": 117000000,
+       "rent": 170000,
+       "maintenance": 75000
+      },
+      {
+       "roomType": "2룸",
+       "areaType": "39S(2인쉐어)",
+       "areaM2": 39,
+       "eligibility": "셰어형/청년, 신혼부부",
+       "units": 7,
+       "deposit": 181500000,
+       "rent": 270000,
+       "maintenance": 143000
+      },
+      {
+       "roomType": "1.5룸",
+       "areaType": "39A",
+       "areaM2": 39,
+       "eligibility": "신혼부부",
+       "units": 19,
+       "deposit": 181500000,
+       "rent": 270000,
+       "maintenance": 144000
+      },
+      {
+       "roomType": "1.5룸",
+       "areaType": "39B",
+       "areaM2": 39,
+       "eligibility": "신혼부부",
+       "units": 3,
+       "deposit": 181500000,
+       "rent": 270000,
+       "maintenance": 142000
+      },
+      {
+       "roomType": "1.5룸",
+       "areaType": "39C",
+       "areaM2": 39,
+       "eligibility": "신혼부부",
+       "units": 3,
+       "deposit": 181500000,
+       "rent": 270000,
+       "maintenance": 145000
+      }
+     ]
+    },
+    {
+     "supplyType": "일반공급",
+     "totalUnits": 376,
+     "units": [
+      {
+       "roomType": "원룸",
+       "areaType": "18A",
+       "areaM2": 18,
+       "eligibility": "청년",
+       "units": 120,
+       "deposit": 131000000,
+       "rent": 200000,
+       "maintenance": 68000
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "20B",
+       "areaM2": 20,
+       "eligibility": "청년",
+       "units": 122,
+       "deposit": 137000000,
+       "rent": 210000,
+       "maintenance": 75000
+      },
+      {
+       "roomType": "2룸",
+       "areaType": "39S(2인쉐어)",
+       "areaM2": 39,
+       "eligibility": "셰어형/청년, 신혼부부",
+       "units": 29,
+       "deposit": 217400000,
+       "rent": 330000,
+       "maintenance": 143000
+      },
+      {
+       "roomType": "1.5룸",
+       "areaType": "39A",
+       "areaM2": 39,
+       "eligibility": "신혼부부",
+       "units": 76,
+       "deposit": 215500000,
+       "rent": 330000,
+       "maintenance": 144000
+      },
+      {
+       "roomType": "1.5룸",
+       "areaType": "39B",
+       "areaM2": 39,
+       "eligibility": "신혼부부",
+       "units": 15,
+       "deposit": 215500000,
+       "rent": 330000,
+       "maintenance": 142000
+      },
+      {
+       "roomType": "1.5룸",
+       "areaType": "39C",
+       "areaM2": 39,
+       "eligibility": "신혼부부",
+       "units": 14,
+       "deposit": 215500000,
+       "rent": 330000,
+       "maintenance": 145000
+      }
+     ]
+    }
+   ],
+   "image": "images/home_20000597.jpg",
+   "views": 17677,
+   "collectedAt": "2026-12-27T21:54:00+09:00"
+  },
+  {
+   "boardId": 6952,
+   "title": "[민간임대] 서울역 어반허브 서울스테이션 추가모집공고",
+   "complexName": "서울역 어반허브 서울스테이션",
+   "gu": "용산구",
+   "kind": "민간",
+   "round": "추가",
+   "operator": "(주)에버그린플라자",
+   "noticeDate": "2026-12-24",
+   "applyStart": "2027-01-06T09:00:00+09:00",
+   "applyEnd": "2027-01-08T17:00:00+09:00",
+   "applyEndSource": "content",
+   "applyPeriodText": "■청약신청 : ‘27. 01. 06. (수) 09:00 ~ 01. 08. (금) 17:00",
+   "schedule": [
+    {
+     "label": "모집공고",
+     "value": "‘26. 12. 24. (목)"
+    },
+    {
+     "label": "청약신청",
+     "value": "‘27. 01. 06. (수) 09:00 ~ 01. 08. (금) 17:00"
+    },
+    {
+     "label": "서류심사 대상자 발표",
+     "value": "‘27. 01. 12. (화) 14:00"
+    },
+    {
+     "label": "서류사본제출(이메일)",
+     "value": "‘27. 01. 13. (수) 09:00 ~ 01. 15. (금) 17:00"
+    },
+    {
+     "label": "계약체결 및 원본서류제출",
+     "value": "‘27. 01. 21. (목) 11:00 ~ 16:00"
+    }
+   ],
+   "supplyInfo": "총 265세대 중 금회 추가공급 공공지원민간임대 3세대 (특별공급 2세대, 일반공급 1세대)",
+   "eligibility": [],
+   "pdfEligibility": [
+    "만 19세 이상 39세 이하",
+    "무주택 요건 충족 (세대원 전원)",
+    "자동차가액 4,542만원 이내"
+   ],
+   "pdfParsed": true,
+   "tenantTypes": [
+    "청년",
+    "신혼부부"
+   ],
+   "applyLink": "https://www.urbanhub25.com/",
+   "noticeUrl": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6952&menuNo=400008",
+   "attachments": [
+    {
+     "name": "민간_261224_서울역_어반허브서울스테이션_청년안심주택 추가모집공고문.pdf",
+     "url": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=5bfa8ab4d88e46c7be7026115dca8934&fileSn=1",
+     "ext": "pdf"
+    }
+   ],
+   "pdfUrl": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=5bfa8ab4d88e46c7be7026115dca8934&fileSn=1",
+   "depositRatio": {
+    "ratios": [
+     40,
+     45,
+     50
+    ],
+    "note": "공고문 임대조건표 기준"
+   },
+   "homeCode": "20000573",
+   "homeUrl": "https://soco.seoul.go.kr/youth/pgm/home/yohome/view.do?menuNo=400002&homeCode=20000573",
+   "homeAddress": "서울 용산구 서계동 100-1 어반허브 서울스테이션",
+   "subway": "1,4호선 서울역 15번출구 397m 도보 7분",
+   "homeInfo": {
+    "주소": "서울 용산구 서계동 100-1 어반허브 서울스테이션",
+    "주택명": "서울역 어반허브 서울스테이션",
+    "규모": "총 265 세대 (공공임대 113 세대, 공공지원민간임대 152 세대)",
+    "시행사": "(주)에버그린플라자",
+    "시공사": "우암건설(주)",
+    "최초모집공고일": "2025-04-01",
+    "입주(예정)일": "2025-06-05",
+    "대표전화": "02-6954-1162",
+    "홈페이지": "https://www.urbanhub25.com"
+   },
+   "rentGroups": [
+    {
+     "supplyType": "특별공급",
+     "totalUnits": 31,
+     "units": [
+      {
+       "roomType": "원룸",
+       "areaType": "20형",
+       "areaM2": 20,
+       "eligibility": "청년",
+       "units": 5,
+       "deposit": 65000000,
+       "rent": 420000,
+       "maintenance": 103337
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "24B형",
+       "areaM2": 24,
+       "eligibility": "청년",
+       "units": 5,
+       "deposit": 68900000,
+       "rent": 460000,
+       "maintenance": 104420
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "24C형",
+       "areaM2": 24,
+       "eligibility": "청년",
+       "units": 4,
+       "deposit": 68900000,
+       "rent": 460000,
+       "maintenance": 100024
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "25형",
+       "areaM2": 25,
+       "eligibility": "청년",
+       "units": 2,
+       "deposit": 70200000,
+       "rent": 480000,
+       "maintenance": 104948
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "26A형",
+       "areaM2": 26,
+       "eligibility": "청년",
+       "units": 6,
+       "deposit": 70200000,
+       "rent": 480000,
+       "maintenance": 106650
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "27형",
+       "areaM2": 27,
+       "eligibility": "청년",
+       "units": 8,
+       "deposit": 70200000,
+       "rent": 480000,
+       "maintenance": 111784
+      },
+      {
+       "roomType": "1.5룸",
+       "areaType": "35형",
+       "areaM2": 35,
+       "eligibility": "청년, 신혼부부",
+       "units": 1,
+       "deposit": 83200000,
+       "rent": 510000,
+       "maintenance": 178216
+      }
+     ]
+    },
+    {
+     "supplyType": "일반공급",
+     "totalUnits": 121,
+     "units": [
+      {
+       "roomType": "원룸",
+       "areaType": "20형",
+       "areaM2": 20,
+       "eligibility": "청년",
+       "units": 5,
+       "deposit": 100000000,
+       "rent": 430000,
+       "maintenance": 103337
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "24A형",
+       "areaM2": 24,
+       "eligibility": "청년",
+       "units": 3,
+       "deposit": 106000000,
+       "rent": 470000,
+       "maintenance": 96711
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "24B형",
+       "areaM2": 24,
+       "eligibility": "청년",
+       "units": 5,
+       "deposit": 106000000,
+       "rent": 470000,
+       "maintenance": 104420
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "24C형",
+       "areaM2": 24,
+       "eligibility": "청년",
+       "units": 33,
+       "deposit": 106000000,
+       "rent": 470000,
+       "maintenance": 100024
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "25형",
+       "areaM2": 25,
+       "eligibility": "청년",
+       "units": 8,
+       "deposit": 108000000,
+       "rent": 490000,
+       "maintenance": 104948
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "26A형",
+       "areaM2": 26,
+       "eligibility": "청년",
+       "units": 27,
+       "deposit": 108000000,
+       "rent": 490000,
+       "maintenance": 106650
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "27형",
+       "areaM2": 27,
+       "eligibility": "청년",
+       "units": 36,
+       "deposit": 108000000,
+       "rent": 490000,
+       "maintenance": 111784
+      },
+      {
+       "roomType": "1.5룸",
+       "areaType": "35형",
+       "areaM2": 35,
+       "eligibility": "청년, 신혼부부",
+       "units": 4,
+       "deposit": 128000000,
+       "rent": 520000,
+       "maintenance": 178216
+      }
+     ]
+    }
+   ],
+   "image": "images/home_20000573.jpg",
+   "views": 18615,
+   "collectedAt": "2026-12-27T21:54:04+09:00"
+  },
+  {
+   "boardId": 6951,
+   "title": "[민간임대] 가좌역 스타타워 입주자 추가모집공고",
+   "complexName": "가좌역 스타타워",
+   "gu": "서대문구",
+   "kind": "민간",
+   "round": "추가",
+   "operator": "최병덕 외 10인(가자자산)",
+   "noticeDate": "2026-12-24",
+   "applyStart": "2026-12-28T09:00:00+09:00",
+   "applyEnd": "2026-12-29T18:00:00+09:00",
+   "applyEndSource": "content",
+   "applyPeriodText": "■청약신청 : ‘26. 12. 28. (월) 09:00 ~ 12. 29. (화) 18:00",
+   "schedule": [
+    {
+     "label": "모집공고",
+     "value": "‘26. 12. 24. (목)"
+    },
+    {
+     "label": "청약신청",
+     "value": "‘26. 12. 28. (월) 09:00 ~ 12. 29. (화) 18:00"
+    },
+    {
+     "label": "서류심사 대상자 발표",
+     "value": "‘26. 12. 31. (목) 14:00"
+    },
+    {
+     "label": "계약체결 및 원본서류제출",
+     "value": "‘27. 01. 05. (화) ~ 01. 06. (수)"
+    }
+   ],
+   "supplyInfo": "총 109세대 중 금회 추가모집 공공지원민간임대 3세대 (일반공급 3세대)",
+   "eligibility": [],
+   "pdfEligibility": [
+    "만 19세 이상 39세 이하",
+    "무주택 요건 충족 (세대원 전원)",
+    "자동차가액 4,542만원 이내"
+   ],
+   "pdfParsed": true,
+   "tenantTypes": [
+    "청년",
+    "신혼부부"
+   ],
+   "applyLink": "http://www.stkaja.co.kr/",
+   "noticeUrl": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6951&menuNo=400008",
+   "attachments": [
+    {
+     "name": "민간_261224_가좌역_스타타워_청년안심주택 추가모집공고문.pdf",
+     "url": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=0cf90177af52499f804d7da441859712&fileSn=1",
+     "ext": "pdf"
+    }
+   ],
+   "pdfUrl": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=0cf90177af52499f804d7da441859712&fileSn=1",
+   "depositRatio": null,
+   "homeCode": "20000436",
+   "homeUrl": "https://soco.seoul.go.kr/youth/pgm/home/yohome/view.do?menuNo=400002&homeCode=20000436",
+   "homeAddress": "서울 서대문구 수색로6길 8 스타타워",
+   "subway": "경의중앙선 가좌역 3번출구 250m",
+   "homeInfo": {
+    "주소": "서울 서대문구 수색로6길 8 스타타워",
+    "주택명": "가좌역 스타타워",
+    "규모": "총 124 세대 (공공임대 15 세대, 공공지원민간임대 109 세대)",
+    "시행사": "최병덕 외 10인",
+    "시공사": "(주)디에이건설",
+    "최초모집공고일": "2022-09-23",
+    "입주(예정)일": "2022-12-04",
+    "대표전화": "02-2039-1143",
+    "홈페이지": "http://www.stkaja.co.kr/"
+   },
+   "rentGroups": [
+    {
+     "supplyType": "특별공급",
+     "totalUnits": 22,
+     "units": [
+      {
+       "roomType": "원룸",
+       "areaType": "17",
+       "areaM2": 17,
+       "eligibility": "청년",
+       "units": 8,
+       "deposit": 76500000,
+       "rent": 369900,
+       "maintenance": 99210
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "18",
+       "areaM2": 18,
+       "eligibility": "청년",
+       "units": 5,
+       "deposit": 78600000,
+       "rent": 382100,
+       "maintenance": 103720
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "22",
+       "areaM2": 22,
+       "eligibility": "청년",
+       "units": 9,
+       "deposit": 90900000,
+       "rent": 435500,
+       "maintenance": 128430
+      }
+     ]
+    },
+    {
+     "supplyType": "일반공급",
+     "totalUnits": 87,
+     "units": [
+      {
+       "roomType": "원룸",
+       "areaType": "17",
+       "areaM2": 17,
+       "eligibility": "청년",
+       "units": 20,
+       "deposit": 86000000,
+       "rent": 415000,
+       "maintenance": 99210
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "18",
+       "areaM2": 18,
+       "eligibility": "청년",
+       "units": 7,
+       "deposit": 88600000,
+       "rent": 425500,
+       "maintenance": 103720
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "22",
+       "areaM2": 22,
+       "eligibility": "청년",
+       "units": 18,
+       "deposit": 99400000,
+       "rent": 495500,
+       "maintenance": 127830
+      },
+      {
+       "roomType": "1.5룸",
+       "areaType": "30",
+       "areaM2": 30,
+       "eligibility": "청년, 신혼부부",
+       "units": 42,
+       "deposit": 180500000,
+       "rent": 394700,
+       "maintenance": 177340
+      }
+     ]
+    }
+   ],
+   "image": "images/home_20000436.jpg",
+   "views": 17221,
+   "collectedAt": "2026-12-27T21:54:08+09:00"
+  },
+  {
+   "boardId": 6950,
+   "title": "[민간임대] 노량진역 더써밋타워 추가모집공고",
+   "complexName": "노량진역 더써밋타워",
+   "gu": "동작구",
+   "kind": "민간",
+   "round": "추가",
+   "operator": "코레이트노량진역청년주택 유한회사",
+   "noticeDate": "2026-12-24",
+   "applyStart": "2026-12-28T10:00:00+09:00",
+   "applyEnd": "2026-12-28T18:00:00+09:00",
+   "applyEndSource": "content",
+   "applyPeriodText": "■청약신청 : ‘26. 12. 28. (월) 10:00 ~ 18:00",
+   "schedule": [
+    {
+     "label": "모집공고",
+     "value": "‘26. 12. 24. (목)"
+    },
+    {
+     "label": "청약신청",
+     "value": "‘26. 12. 28. (월) 10:00 ~ 18:00"
+    },
+    {
+     "label": "서류심사 대상자 발표",
+     "value": "‘26. 12. 29. (화) 14:00"
+    },
+    {
+     "label": "서류사본제출(이메일)",
+     "value": "~ ‘26. 12. 31. (목)"
+    },
+    {
+     "label": "계약체결 및 원본서류제출",
+     "value": "‘27. 01. 04. (월) ~ 01. 08. (금) 10:00 ~ 17:00"
+    }
+   ],
+   "supplyInfo": "총 299세대 중 금회 추가모집 공공지원민간임대 1세대 (특별공급 1세대)",
+   "eligibility": [],
+   "pdfEligibility": [
+    "만 19세 이상 39세 이하",
+    "무주택 요건 충족 (세대원 전원)",
+    "자동차가액 4,542만원 이내"
+   ],
+   "pdfParsed": true,
+   "tenantTypes": [
+    "청년",
+    "신혼부부"
+   ],
+   "applyLink": "https://thesummittower.co.kr/",
+   "noticeUrl": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6950&menuNo=400008",
+   "attachments": [
+    {
+     "name": "민간_261224_노량진역_더써밋타워_청년안심주택 추가모집공고문.pdf",
+     "url": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=4714c994c64d4e96a0ec5b0843164447&fileSn=1",
+     "ext": "pdf"
+    }
+   ],
+   "pdfUrl": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=4714c994c64d4e96a0ec5b0843164447&fileSn=1",
+   "depositRatio": null,
+   "homeCode": "20000531",
+   "homeUrl": "https://soco.seoul.go.kr/youth/pgm/home/yohome/view.do?menuNo=400002&homeCode=20000531",
+   "homeAddress": "서울 동작구 노량진동 54-1 더써밋타워",
+   "subway": "1호선, 9호선 노량진역 4번출구 40m",
+   "homeInfo": {
+    "주소": "서울 동작구 노량진동 54-1 더써밋타워",
+    "주택명": "노량진역 더써밋타워",
+    "규모": "총 299 세대 (공공임대 40 세대, 공공지원민간임대 259 세대)",
+    "시행사": "코레이트노량진역청년주택전문투자형",
+    "시공사": "강남건영(주)",
+    "최초모집공고일": "2024-02-07",
+    "입주(예정)일": "2024-04-15",
+    "대표전화": "02-823-5410",
+    "홈페이지": "https://thesummittower.co.kr/"
+   },
+   "rentGroups": [
+    {
+     "supplyType": "특별공급",
+     "totalUnits": 52,
+     "units": [
+      {
+       "roomType": "원룸(단층형)",
+       "areaType": "17.84A",
+       "areaM2": 17.84,
+       "eligibility": "청년",
+       "units": 7,
+       "deposit": 74000000,
+       "rent": 310000,
+       "maintenance": 71060
+      },
+      {
+       "roomType": "원룸(단층형)",
+       "areaType": "18.30A",
+       "areaM2": 18.3,
+       "eligibility": "청년",
+       "units": 18,
+       "deposit": 76000000,
+       "rent": 320000,
+       "maintenance": 72800
+      },
+      {
+       "roomType": "원룸(단층형)",
+       "areaType": "19.58A",
+       "areaM2": 19.58,
+       "eligibility": "청년",
+       "units": 3,
+       "deposit": 82000000,
+       "rent": 340000,
+       "maintenance": 77640
+      },
+      {
+       "roomType": "1.5룸(단층형)",
+       "areaType": "33.56A",
+       "areaM2": 33.56,
+       "eligibility": "청년,신혼부부",
+       "units": 4,
+       "deposit": 131000000,
+       "rent": 530000,
+       "maintenance": 132460
+      },
+      {
+       "roomType": "1.5룸(단층형)",
+       "areaType": "34.72A",
+       "areaM2": 34.72,
+       "eligibility": "청년,신혼부부",
+       "units": 8,
+       "deposit": 135000000,
+       "rent": 550000,
+       "maintenance": 136750
+      },
+      {
+       "roomType": "2층형",
+       "areaType": "32.61B",
+       "areaM2": 32.61,
+       "eligibility": "청년,신혼부부",
+       "units": 5,
+       "deposit": 129000000,
+       "rent": 520000,
+       "maintenance": 129290
+      },
+      {
+       "roomType": "2층형",
+       "areaType": "32.89B",
+       "areaM2": 32.89,
+       "eligibility": "청년,신혼부부",
+       "units": 5,
+       "deposit": 129000000,
+       "rent": 530000,
+       "maintenance": 131110
+      },
+      {
+       "roomType": "최상층복층형",
+       "areaType": "18.08C",
+       "areaM2": 18.08,
+       "eligibility": "청년",
+       "units": 2,
+       "deposit": 97000000,
+       "rent": 370000,
+       "maintenance": 72050
+      }
+     ]
+    },
+    {
+     "supplyType": "일반공급",
+     "totalUnits": 207,
+     "units": [
+      {
+       "roomType": "원룸(단층형)",
+       "areaType": "17.84A",
+       "areaM2": 17.84,
+       "eligibility": "청년",
+       "units": 23,
+       "deposit": 92000000,
+       "rent": 380000,
+       "maintenance": 71060
+      },
+      {
+       "roomType": "원룸(단층형)",
+       "areaType": "18.30A",
+       "areaM2": 18.3,
+       "eligibility": "청년",
+       "units": 69,
+       "deposit": 94000000,
+       "rent": 390000,
+       "maintenance": 72800
+      },
+      {
+       "roomType": "원룸(단층형)",
+       "areaType": "19.58A",
+       "areaM2": 19.58,
+       "eligibility": "청년",
+       "units": 12,
+       "deposit": 100000000,
+       "rent": 420000,
+       "maintenance": 77640
+      },
+      {
+       "roomType": "1.5룸(단층형)",
+       "areaType": "33.56A",
+       "areaM2": 33.56,
+       "eligibility": "청년,신혼부부",
+       "units": 12,
+       "deposit": 162000000,
+       "rent": 650000,
+       "maintenance": 132460
+      },
+      {
+       "roomType": "1.5룸(단층형)",
+       "areaType": "34.72A",
+       "areaM2": 34.72,
+       "eligibility": "청년,신혼부부",
+       "units": 27,
+       "deposit": 166000000,
+       "rent": 680000,
+       "maintenance": 136750
+      },
+      {
+       "roomType": "2층형",
+       "areaType": "32.61B",
+       "areaM2": 32.61,
+       "eligibility": "청년,신혼부부",
+       "units": 3,
+       "deposit": 159000000,
+       "rent": 650000,
+       "maintenance": 129290
+      },
+      {
+       "roomType": "2층형",
+       "areaType": "32.89B",
+       "areaM2": 32.89,
+       "eligibility": "청년,신혼부부",
+       "units": 7,
+       "deposit": 159000000,
+       "rent": 650000,
+       "maintenance": 131110
+      },
+      {
+       "roomType": "2층형",
+       "areaType": "34.46B",
+       "areaM2": 34.46,
+       "eligibility": "청년,신혼부부",
+       "units": 15,
+       "deposit": 165000000,
+       "rent": 670000,
+       "maintenance": 136410
+      },
+      {
+       "roomType": "2층형",
+       "areaType": "34.98B",
+       "areaM2": 34.98,
+       "eligibility": "청년,신혼부부",
+       "units": 12,
+       "deposit": 168000000,
+       "rent": 680000,
+       "maintenance": 139170
+      },
+      {
+       "roomType": "2층형",
+       "areaType": "36.48B",
+       "areaM2": 36.48,
+       "eligibility": "청년,신혼부부",
+       "units": 4,
+       "deposit": 170000000,
+       "rent": 690000,
+       "maintenance": 144280
+      },
+      {
+       "roomType": "2층형",
+       "areaType": "42.02B",
+       "areaM2": 42.02,
+       "eligibility": "청년,신혼부부",
+       "units": 4,
+       "deposit": 176000000,
+       "rent": 700000,
+       "maintenance": 166420
+      },
+      {
+       "roomType": "2층형",
+       "areaType": "45.96B",
+       "areaM2": 45.96,
+       "eligibility": "청년,신혼부부",
+       "units": 4,
+       "deposit": 191000000,
+       "rent": 760000,
+       "maintenance": 181560
+      },
+      {
+       "roomType": "최상층복층형",
+       "areaType": "17.78C",
+       "areaM2": 17.78,
+       "eligibility": "청년",
+       "units": 3,
+       "deposit": 106000000,
+       "rent": 440000,
+       "maintenance": 70900
+      },
+      {
+       "roomType": "최상층복층형",
+       "areaType": "18.71C",
+       "areaM2": 18.71,
+       "eligibility": "청년",
+       "units": 6,
+       "deposit": 111000000,
+       "rent": 460000,
+       "maintenance": 74410
+      },
+      {
+       "roomType": "최상층복층형",
+       "areaType": "18.84C",
+       "areaM2": 18.84,
+       "eligibility": "청년",
+       "units": 3,
+       "deposit": 112000000,
+       "rent": 470000,
+       "maintenance": 74970
+      },
+      {
+       "roomType": "최상층복층형",
+       "areaType": "19.58C",
+       "areaM2": 19.58,
+       "eligibility": "청년",
+       "units": 1,
+       "deposit": 116000000,
+       "rent": 490000,
+       "maintenance": 77640
+      },
+      {
+       "roomType": "최상층복층형",
+       "areaType": "22.22C",
+       "areaM2": 22.22,
+       "eligibility": "청년",
+       "units": 1,
+       "deposit": 122000000,
+       "rent": 500000,
+       "maintenance": 88180
+      },
+      {
+       "roomType": "최상층복층형",
+       "areaType": "24.38C",
+       "areaM2": 24.38,
+       "eligibility": "청년",
+       "units": 1,
+       "deposit": 134000000,
+       "rent": 550000,
+       "maintenance": 96490
+      }
+     ]
+    }
+   ],
+   "image": "images/home_20000531.jpg",
+   "views": 18412,
+   "collectedAt": "2026-12-27T21:54:12+09:00"
+  },
+  {
+   "boardId": 6949,
+   "title": "[민간임대] 회기역 휘경제이스카이시티 추가모집공고",
+   "complexName": "회기역 휘경제이스카이시티",
+   "gu": "동대문구",
+   "kind": "민간",
+   "round": "추가",
+   "operator": "주식회사 휴먼타운",
+   "noticeDate": "2026-12-24",
+   "applyStart": "2026-12-28T00:00:00+09:00",
+   "applyEnd": "2026-12-28T23:00:00+09:00",
+   "applyEndSource": "content",
+   "applyPeriodText": "■청약신청 : ‘26. 12. 28. (월) 00:00 ~ 23:00",
+   "schedule": [
+    {
+     "label": "모집공고",
+     "value": "‘26. 12. 24. (목)"
+    },
+    {
+     "label": "청약신청",
+     "value": "‘26. 12. 28. (월) 00:00 ~ 23:00"
+    },
+    {
+     "label": "서류심사 대상자 발표",
+     "value": "‘26. 12. 30. (수) 16:00 예정"
+    }
+   ],
+   "supplyInfo": "총 99세대 중 금회 추가모집 공공지원민간임대 예비자 모집",
+   "eligibility": [],
+   "pdfEligibility": [
+    "만 19세 이상 39세 이하",
+    "무주택 요건 충족 (세대원 전원)",
+    "자동차가액 4,542만원 이내"
+   ],
+   "pdfParsed": true,
+   "tenantTypes": [
+    "청년",
+    "신혼부부"
+   ],
+   "applyLink": "https://naver.me/58qKVNVk",
+   "noticeUrl": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6949&menuNo=400008",
+   "attachments": [
+    {
+     "name": "민간_261224_회기역_휘경제이스카이시티_청년안심주택 추가모집공고문.pdf",
+     "url": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=12a9681e9f3d49d9acd4a412802aa80c&fileSn=1",
+     "ext": "pdf"
+    }
+   ],
+   "pdfUrl": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=12a9681e9f3d49d9acd4a412802aa80c&fileSn=1",
+   "depositRatio": null,
+   "homeCode": "20000357",
+   "homeUrl": "https://soco.seoul.go.kr/youth/pgm/home/yohome/view.do?menuNo=400002&homeCode=20000357",
+   "homeAddress": "서울특별시 동대문구 망우로21나길6 휘경제이스카이시티",
+   "subway": "1호선, 경의중앙선, 경춘선, 회기역 2번출구 229m",
+   "homeInfo": {
+    "주소": "서울특별시 동대문구 망우로21나길6 휘경제이스카이시티",
+    "주택명": "회기역 휘경제이스카이시티",
+    "규모": "총 99 세대 (공공임대 9 세대, 공공지원민간임대 90 세대)",
+    "시행사": "(주)휴먼타운",
+    "시공사": "(주)제이앤이건설",
+    "최초모집공고일": "2020-11-19",
+    "입주(예정)일": "2021-02-15",
+    "대표전화": "02-3390-4700",
+    "홈페이지": "https://www.hgjskycity.com"
+   },
+   "rentGroups": [
+    {
+     "supplyType": "특별공급",
+     "totalUnits": 18,
+     "units": [
+      {
+       "roomType": "원룸",
+       "areaType": "14D",
+       "areaM2": 14,
+       "eligibility": "청년",
+       "units": 8,
+       "deposit": 82000000,
+       "rent": 340000,
+       "maintenance": 81000
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "17B",
+       "areaM2": 17,
+       "eligibility": "청년",
+       "units": 10,
+       "deposit": 92000000,
+       "rent": 372000,
+       "maintenance": 101000
+      }
+     ]
+    },
+    {
+     "supplyType": "일반공급",
+     "totalUnits": 72,
+     "units": [
+      {
+       "roomType": "원룸",
+       "areaType": "17B",
+       "areaM2": 17,
+       "eligibility": "청년",
+       "units": 19,
+       "deposit": 94000000,
+       "rent": 449000,
+       "maintenance": 101000
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "21D1",
+       "areaM2": 21,
+       "eligibility": "청년",
+       "units": 2,
+       "deposit": 76010000,
+       "rent": 660000,
+       "maintenance": 131000
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "22G",
+       "areaM2": 22,
+       "eligibility": "청년",
+       "units": 2,
+       "deposit": 95000000,
+       "rent": 602000,
+       "maintenance": 129000
+      },
+      {
+       "roomType": "1.5룸",
+       "areaType": "24H",
+       "areaM2": 24,
+       "eligibility": "청년",
+       "units": 2,
+       "deposit": 140000000,
+       "rent": 348000,
+       "maintenance": 142000
+      },
+      {
+       "roomType": "1.5룸",
+       "areaType": "29B1",
+       "areaM2": 29,
+       "eligibility": "청년",
+       "units": 7,
+       "deposit": 137000000,
+       "rent": 571000,
+       "maintenance": 169000
+      },
+      {
+       "roomType": "1.5룸",
+       "areaType": "30A",
+       "areaM2": 30,
+       "eligibility": "청년,신혼부부",
+       "units": 33,
+       "deposit": 166000000,
+       "rent": 473000,
+       "maintenance": 171000
+      },
+      {
+       "roomType": "2룸",
+       "areaType": "32C",
+       "areaM2": 32,
+       "eligibility": "청년,신혼부부",
+       "units": 7,
+       "deposit": 98760000,
+       "rent": 815000,
+       "maintenance": 184000
+      }
+     ]
+    }
+   ],
+   "image": "images/home_20000357.jpg",
+   "views": 17361,
+   "collectedAt": "2026-12-27T21:54:16+09:00"
+  },
+  {
+   "boardId": 6948,
+   "title": "[민간임대] 장한평역 유니트125(UNIT125) 추가모집공고",
+   "complexName": "장한평역 유니트125(UNIT125)",
+   "gu": "동대문구",
+   "kind": "민간",
+   "round": "추가",
+   "operator": "김수미",
+   "noticeDate": "2026-12-24",
+   "applyStart": "2026-12-28T09:00:00+09:00",
+   "applyEnd": "2026-12-30T00:00:00+09:00",
+   "applyEndSource": "content",
+   "applyPeriodText": "■청약신청 : ‘26. 12. 28. (월) 09:00 ~ 12. 29. (화) 24:00",
+   "schedule": [
+    {
+     "label": "모집공고",
+     "value": "‘26. 12. 24. (목)"
+    },
+    {
+     "label": "청약신청",
+     "value": "‘26. 12. 28. (월) 09:00 ~ 12. 29. (화) 24:00"
+    },
+    {
+     "label": "서류심사 대상자 발표",
+     "value": "‘26. 12. 30. (수) 12:00"
+    },
+    {
+     "label": "서류사본제출(이메일)",
+     "value": "‘26. 12. 30. (수) 12:00 ~ 12. 31. (목) 18:00"
+    }
+   ],
+   "supplyInfo": "총 125세대 중 금회 추가모집 공공지원민간임대 2세대 (특별공급 1세대, 일반공급 1세대)",
+   "eligibility": [],
+   "pdfEligibility": [
+    "만 19세 이상 39세 이하",
+    "무주택 요건 충족 (세대원 전원)",
+    "자동차가액 4,542만원 이내"
+   ],
+   "pdfParsed": true,
+   "tenantTypes": [
+    "청년",
+    "신혼부부"
+   ],
+   "applyLink": "https://unit125.shineui.kr/",
+   "noticeUrl": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6948&menuNo=400008",
+   "attachments": [
+    {
+     "name": "민간_261224_장한평역_유니트125_청년안심주택 추가모집공고문.pdf",
+     "url": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=256014ba9af448d4ac982561b83fd893&fileSn=1",
+     "ext": "pdf"
+    }
+   ],
+   "pdfUrl": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=256014ba9af448d4ac982561b83fd893&fileSn=1",
+   "depositRatio": {
+    "ratios": [
+     30,
+     40,
+     50
+    ],
+    "note": "공고문 임대조건표 기준"
+   },
+   "homeCode": "20000588",
+   "homeUrl": "https://soco.seoul.go.kr/youth/pgm/home/yohome/view.do?menuNo=400002&homeCode=20000588",
+   "homeAddress": "서울 동대문구 장안동 418-1 유니트125(UNIT125)",
+   "subway": "5호선 장한평역 1번출구 274m",
+   "homeInfo": {
+    "주소": "서울 동대문구 장안동 418-1 유니트125(UNIT125)",
+    "주택명": "장한평역 유니트125(UNIT125)",
+    "규모": "총 125 세대 (공공임대 14 세대, 공공지원민간임대 111 세대)",
+    "시행사": "동서빌딩",
+    "시공사": "주식회사 신의알앤씨",
+    "최초모집공고일": "2025-12-23",
+    "입주(예정)일": "2026-02-14",
+    "대표전화": "02-2247-5799",
+    "홈페이지": "https://unit125.shineui.kr"
+   },
+   "rentGroups": [
+    {
+     "supplyType": "특별공급",
+     "totalUnits": 23,
+     "units": [
+      {
+       "roomType": "원룸",
+       "areaType": "18A",
+       "areaM2": 18,
+       "eligibility": "청년",
+       "units": 16,
+       "deposit": 92900000,
+       "rent": 400000,
+       "maintenance": 117288
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "18A1",
+       "areaM2": 18,
+       "eligibility": "청년",
+       "units": 3,
+       "deposit": 92900000,
+       "rent": 400000,
+       "maintenance": 116986
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "18B",
+       "areaM2": 18,
+       "eligibility": "청년",
+       "units": 3,
+       "deposit": 92900000,
+       "rent": 400000,
+       "maintenance": 117727
+      },
+      {
+       "roomType": "1.5룸",
+       "areaType": "37A1",
+       "areaM2": 37,
+       "eligibility": "청년, 신혼부부",
+       "units": 1,
+       "deposit": 151500000,
+       "rent": 590000,
+       "maintenance": 241668
+      }
+     ]
+    },
+    {
+     "supplyType": "일반공급",
+     "totalUnits": 88,
+     "units": [
+      {
+       "roomType": "원룸",
+       "areaType": "18A",
+       "areaM2": 18,
+       "eligibility": "청년",
+       "units": 50,
+       "deposit": 110300000,
+       "rent": 470000,
+       "maintenance": 117288
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "18A1",
+       "areaM2": 18,
+       "eligibility": "청년",
+       "units": 2,
+       "deposit": 110300000,
+       "rent": 470000,
+       "maintenance": 116986
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "18B",
+       "areaM2": 18,
+       "eligibility": "청년",
+       "units": 3,
+       "deposit": 110300000,
+       "rent": 470000,
+       "maintenance": 117727
+      },
+      {
+       "roomType": "원룸(스페어스페어룸)",
+       "areaType": "22A",
+       "areaM2": 22,
+       "eligibility": "청년",
+       "units": 25,
+       "deposit": 125800000,
+       "rent": 530000,
+       "maintenance": 142099
+      },
+      {
+       "roomType": "1.5룸",
+       "areaType": "37A",
+       "areaM2": 37,
+       "eligibility": "청년, 신혼부부",
+       "units": 6,
+       "deposit": 179900000,
+       "rent": 700000,
+       "maintenance": 241711
+      },
+      {
+       "roomType": "복층",
+       "areaType": "48A",
+       "areaM2": 48,
+       "eligibility": "청년, 신혼부부",
+       "units": 2,
+       "deposit": 194500000,
+       "rent": 740000,
+       "maintenance": 319442
+      }
+     ]
+    }
+   ],
+   "image": "images/home_20000588.jpg",
+   "views": 15568,
+   "collectedAt": "2026-12-27T21:54:20+09:00"
+  },
+  {
+   "boardId": 6947,
+   "title": "[민간임대] 천호역 천호한강청년주택 추가모집공고",
+   "complexName": "천호역 천호한강청년주택(한강리슈빌)",
+   "gu": "강동구",
+   "kind": "민간",
+   "round": "추가",
+   "operator": "㈜알이비에셋",
+   "noticeDate": "2026-12-24",
+   "applyStart": "2026-12-28T09:00:00+09:00",
+   "applyEnd": "2026-12-30T23:00:00+09:00",
+   "applyEndSource": "content",
+   "applyPeriodText": "■청약신청 : ‘26. 12. 28. (월) 09:00 ~ 12. 30. (수) 23:00",
+   "schedule": [
+    {
+     "label": "모집공고",
+     "value": "‘26. 12. 24. (목)"
+    },
+    {
+     "label": "청약신청",
+     "value": "‘26. 12. 28. (월) 09:00 ~ 12. 30. (수) 23:00"
+    },
+    {
+     "label": "서류심사 대상자 발표",
+     "value": "‘26. 12. 31. (목) 10:00"
+    },
+    {
+     "label": "서류사본제출(이메일)",
+     "value": "‘27. 01. 04. (월) ~ 01. 06. (수)"
+    },
+    {
+     "label": "계약체결 및 원본서류제출",
+     "value": "‘27. 01. 11. (월) ~ 01. 13. (수) 09:30 ~ 17:00"
+    }
+   ],
+   "supplyInfo": "총 223세대 중 금회 추가모집 공공지원민간임대 5세대 (특별공급 2세대, 일반공급 3세대)",
+   "eligibility": [],
+   "pdfEligibility": [
+    "만 19세 이상 39세 이하",
+    "무주택 요건 충족 (세대원 전원)",
+    "자동차가액 4,542만원 이내"
+   ],
+   "pdfParsed": true,
+   "tenantTypes": [
+    "청년",
+    "신혼부부"
+   ],
+   "applyLink": "https://naver.me/GkISjzrb",
+   "noticeUrl": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6947&menuNo=400008",
+   "attachments": [
+    {
+     "name": "민간_261224_천호역_천호한강청년주택_청년안심주택 추가모집공고문.pdf",
+     "url": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=8ba2476247174612aeb083132cb9633f&fileSn=1",
+     "ext": "pdf"
+    }
+   ],
+   "pdfUrl": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=8ba2476247174612aeb083132cb9633f&fileSn=1",
+   "depositRatio": null,
+   "homeCode": "20000364",
+   "homeUrl": "https://soco.seoul.go.kr/youth/pgm/home/yohome/view.do?menuNo=400002&homeCode=20000364",
+   "homeAddress": "서울특별시 강동구 천호대로989 (천호동, 천호역 한강 청년주택) 천호역 한강 리슈빌",
+   "subway": "5호선, 8호선 천호역 1번출구 59m",
+   "homeInfo": {
+    "주소": "서울특별시 강동구 천호대로989 (천호동, 천호역 한강 청년주택) 천호역 한강 리슈빌",
+    "주택명": "천호역 천호한강청년주택(한강리슈빌)",
+    "규모": "총 223 세대 (공공임대 50 세대, 공공지원민간임대 173 세대)",
+    "시행사": "㈜알이비에셋 대표 정은채",
+    "시공사": "(주)KR산업",
+    "최초모집공고일": "2021-02-01",
+    "입주(예정)일": "2021-09-01",
+    "대표전화": "02-6472-3902",
+    "홈페이지": "http://천호역세권청년주택.com"
+   },
+   "rentGroups": [
+    {
+     "supplyType": "특별공급",
+     "totalUnits": 35,
+     "units": [
+      {
+       "roomType": "원룸",
+       "areaType": "14A",
+       "areaM2": 14,
+       "eligibility": "청년",
+       "units": 10,
+       "deposit": 49000000,
+       "rent": 295000,
+       "maintenance": 110000
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "14A1",
+       "areaM2": 14,
+       "eligibility": "청년",
+       "units": 2,
+       "deposit": 44700000,
+       "rent": 290000,
+       "maintenance": 110000
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "14A2",
+       "areaM2": 14,
+       "eligibility": "청년",
+       "units": 2,
+       "deposit": 44200000,
+       "rent": 316000,
+       "maintenance": 110000
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "19B",
+       "areaM2": 19,
+       "eligibility": "청년",
+       "units": 18,
+       "deposit": 68800000,
+       "rent": 398000,
+       "maintenance": 130000
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "25E",
+       "areaM2": 25,
+       "eligibility": "청년",
+       "units": 1,
+       "deposit": 70600000,
+       "rent": 300000,
+       "maintenance": 150000
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "19F",
+       "areaM2": 19,
+       "eligibility": "청년",
+       "units": 1,
+       "deposit": 66700000,
+       "rent": 408000,
+       "maintenance": 150000
+      },
+      {
+       "roomType": "2룸",
+       "areaType": "49H",
+       "areaM2": 49,
+       "eligibility": "청년",
+       "units": 1,
+       "deposit": 200000000,
+       "rent": 270000,
+       "maintenance": 260000
+      }
+     ]
+    },
+    {
+     "supplyType": "일반공급",
+     "totalUnits": 138,
+     "units": [
+      {
+       "roomType": "원룸",
+       "areaType": "14A",
+       "areaM2": 14,
+       "eligibility": "청년",
+       "units": 36,
+       "deposit": 56900000,
+       "rent": 329000,
+       "maintenance": 110000
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "14A1",
+       "areaM2": 14,
+       "eligibility": "청년",
+       "units": 4,
+       "deposit": 55300000,
+       "rent": 315000,
+       "maintenance": 110000
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "14A2",
+       "areaM2": 14,
+       "eligibility": "청년",
+       "units": 6,
+       "deposit": 51880000,
+       "rent": 330000,
+       "maintenance": 110000
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "19B",
+       "areaM2": 19,
+       "eligibility": "청년",
+       "units": 64,
+       "deposit": 78800000,
+       "rent": 450000,
+       "maintenance": 130000
+      },
+      {
+       "roomType": "원룸",
+       "areaType": "19G",
+       "areaM2": 19,
+       "eligibility": "청년",
+       "units": 1,
+       "deposit": 75400000,
+       "rent": 463000,
+       "maintenance": 130000
+      },
+      {
+       "roomType": "2룸",
+       "areaType": "49I",
+       "areaM2": 49,
+       "eligibility": "청년",
+       "units": 1,
+       "deposit": 117000000,
+       "rent": 723000,
+       "maintenance": 260000
+      },
+      {
+       "roomType": "1.5룸",
+       "areaType": "33C",
+       "areaM2": 33,
+       "eligibility": "청년, 신혼부부",
+       "units": 8,
+       "deposit": 86000000,
+       "rent": 533000,
+       "maintenance": 150000
+      },
+      {
+       "roomType": "1.5룸",
+       "areaType": "33D",
+       "areaM2": 33,
+       "eligibility": "청년, 신혼부부",
+       "units": 18,
+       "deposit": 86700000,
+       "rent": 522000,
+       "maintenance": 150000
+      }
+     ]
+    }
+   ],
+   "image": "images/home_20000364.jpg",
+   "views": 18789,
+   "collectedAt": "2026-12-27T21:54:24+09:00"
+  }
+ ]
+}

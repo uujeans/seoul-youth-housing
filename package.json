@@ -1,0 +1,16 @@
+{
+  "name": "seoul-youth-housing-board",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Seoul youth safe housing public notice collector",
+  "license": "MIT",
+  "scripts": {
+    "collect": "node scripts/collect.mjs",
+    "build-html": "node scripts/build-html.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "4.10.38",
+    "sharp": "0.33.5"
+  }
+}

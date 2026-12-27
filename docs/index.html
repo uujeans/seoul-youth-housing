@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>청년안심주택 공고 모아보기</title>
+<style>
+  :root{
+    --green:#03C75A;
+    --green-deep:#00391b;
+    --green-ink:#042b16;
+    --green-soft:#e9f9f0;
+    --green-mist:#f4fcf7;
+    --glass:rgba(255,255,255,.62);
+    --glass-strong:rgba(255,255,255,.82);
+    --edge:rgba(255,255,255,.85);
+    --shadow:0 10px 30px rgba(3,80,40,.10), 0 2px 8px rgba(3,80,40,.06);
+    --shadow-lg:0 20px 50px rgba(3,80,40,.16);
+    --radius:22px;
+    --radius-sm:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,-apple-system,sans-serif;
+    color:var(--green-ink);
+    background:
+      radial-gradient(1200px 700px at 12% -8%, #ffffff 0%, rgba(255,255,255,0) 60%),
+      radial-gradient(900px 600px at 95% 8%, #dff7e8 0%, rgba(223,247,232,0) 62%),
+      linear-gradient(170deg,#ffffff 0%,#f3fbf6 42%,#dff4e7 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(520px 340px at 78% 86%, rgba(3,199,90,.13), transparent 70%),
+      radial-gradient(420px 300px at 8% 70%, rgba(3,199,90,.09), transparent 70%);
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding-block:22px 64px;padding-left:18px;padding-right:18px}
+
+  /* ---------- 헤더 ---------- */
+  .top{
+    background:var(--glass);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+    border:1px solid var(--edge);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:20px 22px;margin-bottom:16px;
+  }
+  .top h1{
+    margin:0 0 4px;font-size:clamp(20px,4.6vw,27px);font-weight:800;letter-spacing:-.6px;color:var(--green-deep);
+  }
+  .top .sub{margin:0;font-size:13px;color:#2f6d4c;font-weight:500}
+  .top-row{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .meta{display:flex;flex-direction:column;gap:3px;align-items:flex-end;min-width:150px}
+  .meta .label{font-size:11px;color:#3d7a59;letter-spacing:.2px}
+  .meta .when{font-size:13px;font-weight:700;color:var(--green-deep);font-variant-numeric:tabular-nums}
+  .btn-update{
+    appearance:none;border:1px solid rgba(3,199,90,.35);cursor:pointer;
+    background:linear-gradient(140deg,var(--green),#02a94d);color:#fff;
+    font:inherit;font-weight:800;font-size:14px;letter-spacing:-.2px;
+    padding:11px 20px;border-radius:999px;
+    box-shadow:0 8px 20px rgba(3,199,90,.32);
+    transition:transform .15s ease, box-shadow .2s ease, opacity .2s ease;
+    display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+  }
+  .btn-update:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(3,199,90,.4)}
+  .btn-update:active{transform:translateY(0)}
+  .btn-update[disabled]{opacity:.62;cursor:progress}
+  .btn-update .spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;display:none}
+  .btn-update.loading .spin{display:inline-block;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .notice{
+    margin-top:12px;padding:10px 14px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;
+    display:none;border:1px solid transparent;
+  }
+  .notice.show{display:block;animation:fade .25s ease}
+  .notice.ok{background:rgba(3,199,90,.12);border-color:rgba(3,199,90,.3);color:#046b33}
+  .notice.warn{background:rgba(255,255,255,.75);border-color:rgba(3,90,45,.2);color:#2b5e42}
+  @keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+  /* ---------- 탭 / 필터 ---------- */
+  .controls{
+    background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border:1px solid var(--edge);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:14px 16px;margin-bottom:18px;display:flex;flex-direction:column;gap:12px;
+  }
+  .tabs{display:flex;gap:8px}
+  .tab{
+    appearance:none;border:1px solid rgba(3,120,60,.16);background:rgba(255,255,255,.6);
+    color:#2b6347;font:inherit;font-weight:700;font-size:14px;cursor:pointer;
+    padding:9px 16px;border-radius:999px;transition:all .18s ease;flex:0 0 auto;
+  }
+  .tab:hover{background:rgba(255,255,255,.9)}
+  .tab[aria-selected="true"]{
+    background:linear-gradient(140deg,var(--green),#02a94d);color:#fff;border-color:transparent;
+    box-shadow:0 6px 16px rgba(3,199,90,.3);
+  }
+  .tab .cnt{font-variant-numeric:tabular-nums;opacity:.95}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .seg{display:flex;gap:4px;background:rgba(255,255,255,.55);border:1px solid rgba(3,120,60,.14);border-radius:999px;padding:3px}
+  .seg button{
+    appearance:none;border:0;background:transparent;color:#2b6347;font:inherit;font-weight:700;font-size:13px;
+    padding:7px 14px;border-radius:999px;cursor:pointer;transition:all .16s ease;
+  }
+  .seg button[aria-pressed="true"]{background:var(--green);color:#fff;box-shadow:0 4px 10px rgba(3,199,90,.26)}
+  select{
+    font:inherit;font-weight:600;font-size:13px;color:var(--green-deep);
+    background:rgba(255,255,255,.75);border:1px solid rgba(3,120,60,.18);border-radius:999px;
+    padding:8px 32px 8px 14px;cursor:pointer;appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%2303C75A' stroke-width='2' fill='none' stroke-linecap='round'/></svg>");
+    background-repeat:no-repeat;background-position:right 13px center;
+  }
+  .sortnote{font-size:12px;color:#3d7a59;margin-left:auto;font-weight:600}
+
+  /* ---------- 카드 ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:16px}
+  .card{
+    background:var(--glass-strong);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);
+    border:1px solid var(--edge);border-radius:var(--radius);box-shadow:var(--shadow);
+    overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;
+    transition:transform .2s ease, box-shadow .25s ease;
+    display:flex;flex-direction:column;
+    opacity:0;animation:rise .42s cubic-bezier(.2,.7,.3,1) forwards;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+  .card:focus-visible{outline:3px solid rgba(3,199,90,.5);outline-offset:2px}
+  .card.closed{filter:grayscale(1);opacity:.96}
+  .card.closed:hover{transform:none}
+
+  .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(145deg,#03C75A,#017a39)}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;max-width:100%}
+  .thumb .fallback{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    padding:18px;text-align:center;color:#fff;font-weight:800;font-size:17px;letter-spacing:-.4px;
+    background:linear-gradient(145deg,#06d463,#018a40 70%,#01602d);
+    text-shadow:0 2px 10px rgba(0,50,25,.35);line-height:1.35;
+  }
+  .badges{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 20px)}
+  .badge{
+    font-size:11px;font-weight:800;letter-spacing:-.2px;padding:4px 10px;border-radius:999px;
+    background:rgba(255,255,255,.9);color:#04512a;border:1px solid rgba(255,255,255,.95);
+    backdrop-filter:blur(6px);box-shadow:0 2px 8px rgba(0,40,20,.14);
+  }
+  .badge.solid{background:var(--green);color:#fff;border-color:rgba(255,255,255,.4)}
+  .dday{
+    position:absolute;right:10px;bottom:10px;
+    background:rgba(255,255,255,.93);color:var(--green-deep);
+    font-size:12px;font-weight:900;letter-spacing:-.2px;padding:5px 11px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.95);box-shadow:0 3px 10px rgba(0,40,20,.18);
+    font-variant-numeric:tabular-nums;
+  }
+  .dday.hot{background:var(--green);color:#fff}
+  .dday.done{background:rgba(70,70,70,.9);color:#fff}
+
+  .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .name{font-size:16px;font-weight:800;letter-spacing:-.45px;color:var(--green-deep);line-height:1.3}
+  .where{font-size:12.5px;color:#33704f;font-weight:600}
+  .dates{font-size:12.5px;color:#2b6347;font-variant-numeric:tabular-nums;margin-top:auto;padding-top:6px;border-top:1px dashed rgba(3,120,60,.18)}
+  .dates b{font-weight:800;color:var(--green-deep)}
+  .price{font-size:12.5px;color:#33704f;font-weight:700}
+
+  .empty{
+    grid-column:1/-1;text-align:center;padding:52px 20px;color:#3d7a59;
+    background:var(--glass);border:1px solid var(--edge);border-radius:var(--radius);box-shadow:var(--shadow);
+    font-weight:600;
+  }
+
+  /* ---------- 상세 모달 ---------- */
+  .ovl{
+    position:fixed;inset:0;z-index:50;display:none;
+    background:rgba(2,45,24,.42);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+    padding:18px;overflow-y:auto;
+  }
+  .ovl.open{display:block;animation:fade .2s ease}
+  .sheet{
+    max-width:760px;margin:24px auto;
+    background:linear-gradient(170deg,rgba(255,255,255,.95),rgba(248,255,251,.92));
+    backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+    border:1px solid var(--edge);border-radius:26px;box-shadow:0 30px 70px rgba(2,50,25,.3);
+    overflow:hidden;animation:pop .28s cubic-bezier(.2,.8,.3,1);
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+  .sheet.closed{filter:grayscale(1)}
+  .sheet-hero{position:relative;aspect-ratio:16/9;background:linear-gradient(145deg,#03C75A,#017a39)}
+  .sheet-hero img{width:100%;height:100%;object-fit:cover;display:block;max-width:100%}
+  .sheet-close{
+    position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.9);color:#04512a;
+    font-size:19px;font-weight:800;cursor:pointer;line-height:1;
+    box-shadow:0 4px 14px rgba(0,40,20,.2);
+  }
+  .sheet-body{padding:20px 22px 26px}
+  .sheet h2{margin:0 0 4px;font-size:21px;font-weight:800;letter-spacing:-.6px;color:var(--green-deep);line-height:1.28}
+  .sheet .loc{margin:0 0 14px;font-size:13px;color:#33704f;font-weight:600}
+  .sec{margin-top:20px}
+  .sec h3{
+    margin:0 0 9px;font-size:13px;font-weight:800;color:#046b33;letter-spacing:.2px;
+    text-transform:none;display:flex;align-items:center;gap:7px;
+  }
+  .sec h3::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--green);display:inline-block}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13.5px}
+  .kv dt{color:#3d7a59;font-weight:700;white-space:nowrap}
+  .kv dd{margin:0;color:var(--green-ink);font-weight:600}
+  .tablewrap{overflow-x:auto;border-radius:var(--radius-sm);border:1px solid rgba(3,120,60,.16);background:rgba(255,255,255,.6)}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:420px}
+  th,td{padding:9px 11px;text-align:right;white-space:nowrap;border-bottom:1px solid rgba(3,120,60,.1)}
+  th:first-child,td:first-child{text-align:left}
+  thead th{background:rgba(3,199,90,.12);color:#044e27;font-weight:800;position:sticky;top:0}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:nth-child(even){background:rgba(233,249,240,.45)}
+  td.num{font-variant-numeric:tabular-nums}
+  .grp{font-size:12px;font-weight:800;color:#046b33;margin:12px 0 6px}
+  .pill{display:inline-block;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(3,199,90,.14);color:#046b33;margin:0 5px 5px 0}
+  ul.plain{margin:0;padding-left:18px;font-size:13.5px;color:var(--green-ink);font-weight:600}
+  ul.plain li{margin-bottom:4px}
+  .hint{font-size:12.5px;color:#3d7a59;font-weight:600;background:rgba(255,255,255,.6);border:1px dashed rgba(3,120,60,.25);border-radius:var(--radius-sm);padding:11px 13px}
+  .links{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+  .lk{
+    flex:1 1 auto;text-align:center;text-decoration:none;font-weight:800;font-size:13.5px;
+    padding:12px 16px;border-radius:999px;transition:transform .15s ease,box-shadow .2s ease;white-space:nowrap;
+  }
+  .lk.primary{background:linear-gradient(140deg,var(--green),#02a94d);color:#fff;box-shadow:0 8px 20px rgba(3,199,90,.3)}
+  .lk.ghost{background:rgba(255,255,255,.8);color:#046b33;border:1px solid rgba(3,120,60,.22)}
+  .lk:hover{transform:translateY(-1px)}
+  .lk[aria-disabled="true"]{opacity:.45;pointer-events:none}
+
+  footer{margin-top:28px;text-align:center;font-size:11.5px;color:#4b8468;line-height:1.7}
+  footer a{color:#046b33}
+
+  @media (max-width:560px){
+    .wrap{padding-left:14px;padding-right:14px}
+    .grid{grid-template-columns:1fr;gap:14px}
+    .top{padding:17px 16px}
+    .top-row{flex-direction:column;align-items:stretch}
+    .meta{align-items:flex-start;min-width:0}
+    .btn-update{width:100%;justify-content:center}
+    .sortnote{margin-left:0}
+    .sheet{margin:8px auto;border-radius:20px}
+    .sheet-body{padding:17px 16px 22px}
+    .links{flex-direction:column}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+    .card{opacity:1}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="top-row">
+      <div>
+        <h1>청년안심주택 공고 모아보기</h1>
+        <p class="sub">서울시 청년안심주택 입주자 모집공고 · 서울시 공개 자료</p>
+      </div>
+      <div class="meta">
+        <span class="label">마지막 수집</span>
+        <span class="when" id="lastUpdated">-</span>
+      </div>
+    </div>
+    <div class="top-row" style="margin-top:14px;align-items:center">
+      <button class="btn-update" id="btnUpdate" type="button">
+        <span class="spin" aria-hidden="true"></span><span class="txt">업데이트</span>
+      </button>
+      <span class="sortnote" id="dataAge"></span>
+    </div>
+    <div class="notice" id="notice" role="status" aria-live="polite"></div>
+  </header>
+
+  <nav class="controls" aria-label="공고 필터">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tabOpen"  aria-selected="true"  data-tab="open">진행중 <span class="cnt" id="cntOpen">0</span></button>
+      <button class="tab" role="tab" id="tabClosed" aria-selected="false" data-tab="closed">완료 <span class="cnt" id="cntClosed">0</span></button>
+    </div>
+    <div class="filters">
+      <label class="hide" for="filterGu" style="position:absolute;left:-9999px">지역구</label>
+      <select id="filterGu" aria-label="지역구 선택"><option value="">전체 지역구</option></select>
+      <div class="seg" role="group" aria-label="공급 유형">
+        <button type="button" data-kind=""     aria-pressed="true">전체</button>
+        <button type="button" data-kind="민간" aria-pressed="false">민간</button>
+        <button type="button" data-kind="공공" aria-pressed="false">공공</button>
+      </div>
+      <span class="sortnote" id="sortNote">마감 임박순</span>
+    </div>
+  </nav>
+
+  <main class="grid" id="grid" aria-live="polite"></main>
+
+  <footer>
+    자료 출처: 서울시 청년안심주택 누리집(soco.seoul.go.kr) 공개 모집공고 · 12시간마다 자동 수집<br>
+    실제 신청 조건과 일정은 반드시 공고문 원문을 확인하세요.
+  </footer>
+</div>
+
+<div class="ovl" id="ovl" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============ 설정 / 내장 데이터 ============ */
+  var DATA_URL = "https://uujeans.github.io/seoul-youth-housing/data/notices.json";
+  var IMAGE_BASE = "https://uujeans.github.io/seoul-youth-housing/";
+  var EMBEDDED = {"generatedAt":"2026-12-27T21:54:24+09:00","source":"서울시 청년안심주택 (soco.seoul.go.kr) 공개 공고","recentDays":60,"boardTotal":605,"collectedCount":8,"failedCount":0,"skippedClosed":69,"notices":[{"boardId":6954,"title":"[민간임대] 상봉역 상봉생활 추가모집공고","complexName":"상봉역 상봉생활","gu":"중랑구","kind":"민간","round":"추가","operator":"(주)상봉대한제42호위탁관리부동산투자회사","noticeDate":"2026-12-24","applyStart":"2026-12-28T09:00:00+09:00","applyEnd":"2026-12-29T18:00:00+09:00","applyEndSource":"content","applyPeriodText":"■청약신청 : ‘26. 12. 28. (월) 09:00 ~ 12. 29. (화) 18:00","schedule":[{"label":"모집공고","value":"‘26. 12. 24. (목)"},{"label":"청약신청","value":"‘26. 12. 28. (월) 09:00 ~ 12. 29. (화) 18:00"},{"label":"서류심사 대상자 발표","value":"‘26. 12. 30. (수) 15:00"},{"label":"서류사본제출(이메일)","value":"‘26. 12. 30. (수) ~ 27. 01. 05. (화)"},{"label":"계약체결 및 원본서류제출","value":"‘27. 01. 02. (토) ~ 01. 09. (토)"}],"supplyInfo":"총 299세대 중 금회 추가모집 공공지원민간임대 22세대 (일반공급 22세대)","eligibility":[],"pdfEligibility":["만 19세 이상 39세 이하","무주택 요건 충족 (세대원 전원)","자동차가액 4,542만원 이내"],"pdfParsed":true,"tenantTypes":["청년","신혼부부"],"applyLink":"https://naver.me/FDcgkPiy","noticeUrl":"https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6954&menuNo=400008","attachments":[{"name":"민간_261224_상봉역_상봉생활_청년안심주택 추가모집공고문.pdf","url":"https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=e6e0e19f921d4a4882b944fb593e41f7&fileSn=1","ext":"pdf"}],"pdfUrl":"https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=e6e0e19f921d4a4882b944fb593e41f7&fileSn=1","depositRatio":{"ratios":[30,50,70],"note":"공고문 임대조건표 기준"},"homeCode":"20000603","homeUrl":"https://soco.seoul.go.kr/youth/pgm/home/yohome/view.do?menuNo=400002&homeCode=20000603","homeAddress":"서울 중랑구 상봉동 116-49 상봉생활","subway":"7호선, 경의중앙선, 경춘선 상봉역 6번출구 285m, 도보 4분","homeInfo":{"주소":"서울 중랑구 상봉동 116-49 상봉생활","주택명":"상봉역 상봉생활","규모":"총 299 세대 (공공임대 121 세대, 공공지원민간임대 178 세대)","시행사":"㈜상봉대한제42호위탁관리부동산투자회사","시공사":"유호산업개발(주)","최초모집공고일":"2026-07-07","입주(예정)일":"2026-07-27","대표전화":"070-4119-0311","홈페이지":"https://sangbonglife.co.kr"},"rentGroups":[{"supplyType":"특별공급","totalUnits":36,"units":[{"roomType":"원룸","areaType":"25타입(20.20)","areaM2":20.2,"eligibility":"청년","units":24,"deposit":140000000,"rent":240000,"maintenance":50859},{"roomType":"1.5룸","areaType":"54타입(43.61)","areaM2":43.61,"eligibility":"청년, 신혼부부","units":6,"deposit":251900000,"rent":380000,"maintenance":98098},{"roomType":"1.5룸","areaType":"57타입(39.66)","areaM2":39.66,"eligibility":"청년, 신혼부부","units":2,"deposit":229400000,"rent":350000,"maintenance":107320},{"roomType":"2룸","areaType":"65타입(44.46)","areaM2":44.46,"eligibility":"청년, 신혼부부","units":2,"deposit":257400000,"rent":390000,"maintenance":109405},{"roomType":"3룸","areaType":"84A타입(59.97)","areaM2":59.97,"eligibility":"청년, 신혼부부","units":1,"deposit":318800000,"rent":470000,"maintenance":146066},{"roomType":"3룸","areaType":"84B타입(59.77)","areaM2":59.77,"eligibility":"청년, 신혼부부","units":1,"deposit":318800000,"rent":470000,"maintenance":146558}]},{"supplyType":"일반공급","totalUnits":142,"units":[{"roomType":"원룸","areaType":"25타입(20.20)","areaM2":20.2,"eligibility":"청년","units":24,"deposit":166200000,"rent":290000,"maintenance":50859},{"roomType":"1.5룸","areaType":"54타입(43.61)","areaM2":43.61,"eligibility":"청년, 신혼부부","units":55,"deposit":298900000,"rent":450000,"maintenance":98098},{"roomType":"1.5룸","areaType":"57타입(39.66)","areaM2":39.66,"eligibility":"청년, 신혼부부","units":14,"deposit":272400000,"rent":410000,"maintenance":107320},{"roomType":"2룸","areaType":"65타입(44.46)","areaM2":44.46,"eligibility":"청년, 신혼부부","units":15,"deposit":305700000,"rent":460000,"maintenance":109405},{"roomType":"3룸","areaType":"84A타입(59.97)","areaM2":59.97,"eligibility":"청년, 신혼부부","units":17,"deposit":378700000,"rent":560000,"maintenance":146066},{"roomType":"3룸","areaType":"84B타입(59.77)","areaM2":59.77,"eligibility":"청년, 신혼부부","units":17,"deposit":378700000,"rent":560000,"maintenance":146558}]}],"image":"images/home_20000603.jpg","views":21764,"collectedAt":"2026-12-27T21:53:56+09:00"},{"boardId":6953,"title":"[민간임대] 화랑대역 에이트플레이스 추가모집공고","complexName":"화랑대역 에이트플레이스","gu":"중랑구","kind":"민간","round":"추가","operator":"㈜대한묵동위탁관리부동산투자회사","noticeDate":"2026-12-24","applyStart":"2026-12-28T09:00:00+09:00","applyEnd":"2026-12-30T23:00:00+09:00","applyEndSource":"content","applyPeriodText":"■청약신청 : ‘26. 12. 28. (월) 09:00 ~ 12. 30. (수) 23:00","schedule":[{"label":"모집공고","value":"‘26. 12. 24. (목)"},{"label":"청약신청","value":"‘26. 12. 28. (월) 09:00 ~ 12. 30. (수) 23:00"},{"label":"서류심사 대상자 발표","value":"‘27. 01. 04. (월) 17:00"}],"supplyInfo":"총 724세대 중 금회 추가모집 공공지원민간임대 예비자 모집","eligibility":[],"pdfEligibility":["만 19세 이상 39세 이하","무주택 요건 충족 (세대원 전원)","자동차가액 4,542만원 이내"],"pdfParsed":true,"tenantTypes":["청년","셰어형","신혼부부"],"applyLink":"https://naver.me/xwoXWHSH","noticeUrl":"https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6953&menuNo=400008","attachments":[{"name":"민간_261224_화랑대역_에이트플레이스_청년안심주택 추가모집공고문.pdf","url":"https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=9c749ab6050c4f6ca52c10fc14b6132e&fileSn=1","ext":"pdf"}],"pdfUrl":"https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=9c749ab6050c4f6ca52c10fc14b6132e&fileSn=1","depositRatio":{"ratios":[30,50,70],"note":"공고문 임대조건표 기준"},"homeCode":"20000597","homeUrl":"https://soco.seoul.go.kr/youth/pgm/home/yohome/view.do?menuNo=400002&homeCode=20000597","homeAddress":"서울 중랑구 신내로 267 에이트플레이스","subway":"6호선 화랑대역 6번출구 146m, 도보 2분","homeInfo":{"주소":"서울 중랑구 신내로 267 에이트플레이스","주택명":"화랑대역 에이트플레이스","규모":"총 724 세대 (공공임대 253 세대, 공공지원민간임대 471 세대)","시행사":"㈜대한묵동위탁관리부동산투자회사","시공사":"㈜이랜드건설","최초모집공고일":"2026-05-26","입주(예정)일":"2026-07-04","대표전화":"02-3296-3598","홈페이지":"https://8-place.com/"},"rentGroups":[{"supplyType":"특별공급","totalUnits":95,"units":[{"roomType":"원룸","areaType":"18A","areaM2":18,"eligibility":"청년","units":34,"deposit":109700000,"rent":160000,"maintenance":68000},{"roomType":"원룸","areaType":"20B","areaM2":20,"eligibility":"청년","units":29,"deposit":117000000,"rent":170000,"maintenance":75000},{"roomType":"2룸","areaType":"39S(2인쉐어)","areaM2":39,"eligibility":"셰어형/청년, 신혼부부","units":7,"deposit":181500000,"rent":270000,"maintenance":143000},{"roomType":"1.5룸","areaType":"39A","areaM2":39,"eligibility":"신혼부부","units":19,"deposit":181500000,"rent":270000,"maintenance":144000},{"roomType":"1.5룸","areaType":"39B","areaM2":39,"eligibility":"신혼부부","units":3,"deposit":181500000,"rent":270000,"maintenance":142000},{"roomType":"1.5룸","areaType":"39C","areaM2":39,"eligibility":"신혼부부","units":3,"deposit":181500000,"rent":270000,"maintenance":145000}]},{"supplyType":"일반공급","totalUnits":376,"units":[{"roomType":"원룸","areaType":"18A","areaM2":18,"eligibility":"청년","units":120,"deposit":131000000,"rent":200000,"maintenance":68000},{"roomType":"원룸","areaType":"20B","areaM2":20,"eligibility":"청년","units":122,"deposit":137000000,"rent":210000,"maintenance":75000},{"roomType":"2룸","areaType":"39S(2인쉐어)","areaM2":39,"eligibility":"셰어형/청년, 신혼부부","units":29,"deposit":217400000,"rent":330000,"maintenance":143000},{"roomType":"1.5룸","areaType":"39A","areaM2":39,"eligibility":"신혼부부","units":76,"deposit":215500000,"rent":330000,"maintenance":144000},{"roomType":"1.5룸","areaType":"39B","areaM2":39,"eligibility":"신혼부부","units":15,"deposit":215500000,"rent":330000,"maintenance":142000},{"roomType":"1.5룸","areaType":"39C","areaM2":39,"eligibility":"신혼부부","units":14,"deposit":215500000,"rent":330000,"maintenance":145000}]}],"image":"images/home_20000597.jpg","views":17677,"collectedAt":"2026-12-27T21:54:00+09:00"},{"boardId":6952,"title":"[민간임대] 서울역 어반허브 서울스테이션 추가모집공고","complexName":"서울역 어반허브 서울스테이션","gu":"용산구","kind":"민간","round":"추가","operator":"(주)에버그린플라자","noticeDate":"2026-12-24","applyStart":"2027-01-06T09:00:00+09:00","applyEnd":"2027-01-08T17:00:00+09:00","applyEndSource":"content","applyPeriodText":"■청약신청 : ‘27. 01. 06. (수) 09:00 ~ 01. 08. (금) 17:00","schedule":[{"label":"모집공고","value":"‘26. 12. 24. (목)"},{"label":"청약신청","value":"‘27. 01. 06. (수) 09:00 ~ 01. 08. (금) 17:00"},{"label":"서류심사 대상자 발표","value":"‘27. 01. 12. (화) 14:00"},{"label":"서류사본제출(이메일)","value":"‘27. 01. 13. (수) 09:00 ~ 01. 15. (금) 17:00"},{"label":"계약체결 및 원본서류제출","value":"‘27. 01. 21. (목) 11:00 ~ 16:00"}],"supplyInfo":"총 265세대 중 금회 추가공급 공공지원민간임대 3세대 (특별공급 2세대, 일반공급 1세대)","eligibility":[],"pdfEligibility":["만 19세 이상 39세 이하","무주택 요건 충족 (세대원 전원)","자동차가액 4,542만원 이내"],"pdfParsed":true,"tenantTypes":["청년","신혼부부"],"applyLink":"https://www.urbanhub25.com/","noticeUrl":"https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6952&menuNo=400008","attachments":[{"name":"민간_261224_서울역_어반허브서울스테이션_청년안심주택 추가모집공고문.pdf","url":"https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=5bfa8ab4d88e46c7be7026115dca8934&fileSn=1","ext":"pdf"}],"pdfUrl":"https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=5bfa8ab4d88e46c7be7026115dca8934&fileSn=1","depositRatio":{"ratios":[40,45,50],"note":"공고문 임대조건표 기준"},"homeCode":"20000573","homeUrl":"https://soco.seoul.go.kr/youth/pgm/home/yohome/view.do?menuNo=400002&homeCode=20000573","homeAddress":"서울 용산구 서계동 100-1 어반허브 서울스테이션","subway":"1,4호선 서울역 15번출구 397m 도보 7분","homeInfo":{"주소":"서울 용산구 서계동 100-1 어반허브 서울스테이션","주택명":"서울역 어반허브 서울스테이션","규모":"총 265 세대 (공공임대 113 세대, 공공지원민간임대 152 세대)","시행사":"(주)에버그린플라자","시공사":"우암건설(주)","최초모집공고일":"2025-04-01","입주(예정)일":"2025-06-05","대표전화":"02-6954-1162","홈페이지":"https://www.urbanhub25.com"},"rentGroups":[{"supplyType":"특별공급","totalUnits":31,"units":[{"roomType":"원룸","areaType":"20형","areaM2":20,"eligibility":"청년","units":5,"deposit":65000000,"rent":420000,"maintenance":103337},{"roomType":"원룸","areaType":"24B형","areaM2":24,"eligibility":"청년","units":5,"deposit":68900000,"rent":460000,"maintenance":104420},{"roomType":"원룸","areaType":"24C형","areaM2":24,"eligibility":"청년","units":4,"deposit":68900000,"rent":460000,"maintenance":100024},{"roomType":"원룸","areaType":"25형","areaM2":25,"eligibility":"청년","units":2,"deposit":70200000,"rent":480000,"maintenance":104948},{"roomType":"원룸","areaType":"26A형","areaM2":26,"eligibility":"청년","units":6,"deposit":70200000,"rent":480000,"maintenance":106650},{"roomType":"원룸","areaType":"27형","areaM2":27,"eligibility":"청년","units":8,"deposit":70200000,"rent":480000,"maintenance":111784},{"roomType":"1.5룸","areaType":"35형","areaM2":35,"eligibility":"청년, 신혼부부","units":1,"deposit":83200000,"rent":510000,"maintenance":178216}]},{"supplyType":"일반공급","totalUnits":121,"units":[{"roomType":"원룸","areaType":"20형","areaM2":20,"eligibility":"청년","units":5,"deposit":100000000,"rent":430000,"maintenance":103337},{"roomType":"원룸","areaType":"24A형","areaM2":24,"eligibility":"청년","units":3,"deposit":106000000,"rent":470000,"maintenance":96711},{"roomType":"원룸","areaType":"24B형","areaM2":24,"eligibility":"청년","units":5,"deposit":106000000,"rent":470000,"maintenance":104420},{"roomType":"원룸","areaType":"24C형","areaM2":24,"eligibility":"청년","units":33,"deposit":106000000,"rent":470000,"maintenance":100024},{"roomType":"원룸","areaType":"25형","areaM2":25,"eligibility":"청년","units":8,"deposit":108000000,"rent":490000,"maintenance":104948},{"roomType":"원룸","areaType":"26A형","areaM2":26,"eligibility":"청년","units":27,"deposit":108000000,"rent":490000,"maintenance":106650},{"roomType":"원룸","areaType":"27형","areaM2":27,"eligibility":"청년","units":36,"deposit":108000000,"rent":490000,"maintenance":111784},{"roomType":"1.5룸","areaType":"35형","areaM2":35,"eligibility":"청년, 신혼부부","units":4,"deposit":128000000,"rent":520000,"maintenance":178216}]}],"image":"images/home_20000573.jpg","views":18615,"collectedAt":"2026-12-27T21:54:04+09:00"},{"boardId":6951,"title":"[민간임대] 가좌역 스타타워 입주자 추가모집공고","complexName":"가좌역 스타타워","gu":"서대문구","kind":"민간","round":"추가","operator":"최병덕 외 10인(가자자산)","noticeDate":"2026-12-24","applyStart":"2026-12-28T09:00:00+09:00","applyEnd":"2026-12-29T18:00:00+09:00","applyEndSource":"content","applyPeriodText":"■청약신청 : ‘26. 12. 28. (월) 09:00 ~ 12. 29. (화) 18:00","schedule":[{"label":"모집공고","value":"‘26. 12. 24. (목)"},{"label":"청약신청","value":"‘26. 12. 28. (월) 09:00 ~ 12. 29. (화) 18:00"},{"label":"서류심사 대상자 발표","value":"‘26. 12. 31. (목) 14:00"},{"label":"계약체결 및 원본서류제출","value":"‘27. 01. 05. (화) ~ 01. 06. (수)"}],"supplyInfo":"총 109세대 중 금회 추가모집 공공지원민간임대 3세대 (일반공급 3세대)","eligibility":[],"pdfEligibility":["만 19세 이상 39세 이하","무주택 요건 충족 (세대원 전원)","자동차가액 4,542만원 이내"],"pdfParsed":true,"tenantTypes":["청년","신혼부부"],"applyLink":"http://www.stkaja.co.kr/","noticeUrl":"https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6951&menuNo=400008","attachments":[{"name":"민간_261224_가좌역_스타타워_청년안심주택 추가모집공고문.pdf","url":"https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=0cf90177af52499f804d7da441859712&fileSn=1","ext":"pdf"}],"pdfUrl":"https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=0cf90177af52499f804d7da441859712&fileSn=1","depositRatio":null,"homeCode":"20000436","homeUrl":"https://soco.seoul.go.kr/youth/pgm/home/yohome/view.do?menuNo=400002&homeCode=20000436","homeAddress":"서울 서대문구 수색로6길 8 스타타워","subway":"경의중앙선 가좌역 3번출구 250m","homeInfo":{"주소":"서울 서대문구 수색로6길 8 스타타워","주택명":"가좌역 스타타워","규모":"총 124 세대 (공공임대 15 세대, 공공지원민간임대 109 세대)","시행사":"최병덕 외 10인","시공사":"(주)디에이건설","최초모집공고일":"2022-09-23","입주(예정)일":"2022-12-04","대표전화":"02-2039-1143","홈페이지":"http://www.stkaja.co.kr/"},"rentGroups":[{"supplyType":"특별공급","totalUnits":22,"units":[{"roomType":"원룸","areaType":"17","areaM2":17,"eligibility":"청년","units":8,"deposit":76500000,"rent":369900,"maintenance":99210},{"roomType":"원룸","areaType":"18","areaM2":18,"eligibility":"청년","units":5,"deposit":78600000,"rent":382100,"maintenance":103720},{"roomType":"원룸","areaType":"22","areaM2":22,"eligibility":"청년","units":9,"deposit":90900000,"rent":435500,"maintenance":128430}]},{"supplyType":"일반공급","totalUnits":87,"units":[{"roomType":"원룸","areaType":"17","areaM2":17,"eligibility":"청년","units":20,"deposit":86000000,"rent":415000,"maintenance":99210},{"roomType":"원룸","areaType":"18","areaM2":18,"eligibility":"청년","units":7,"deposit":88600000,"rent":425500,"maintenance":103720},{"roomType":"원룸","areaType":"22","areaM2":22,"eligibility":"청년","units":18,"deposit":99400000,"rent":495500,"maintenance":127830},{"roomType":"1.5룸","areaType":"30","areaM2":30,"eligibility":"청년, 신혼부부","units":42,"deposit":180500000,"rent":394700,"maintenance":177340}]}],"image":"images/home_20000436.jpg","views":17221,"collectedAt":"2026-12-27T21:54:08+09:00"},{"boardId":6950,"title":"[민간임대] 노량진역 더써밋타워 추가모집공고","complexName":"노량진역 더써밋타워","gu":"동작구","kind":"민간","round":"추가","operator":"코레이트노량진역청년주택 유한회사","noticeDate":"2026-12-24","applyStart":"2026-12-28T10:00:00+09:00","applyEnd":"2026-12-28T18:00:00+09:00","applyEndSource":"content","applyPeriodText":"■청약신청 : ‘26. 12. 28. (월) 10:00 ~ 18:00","schedule":[{"label":"모집공고","value":"‘26. 12. 24. (목)"},{"label":"청약신청","value":"‘26. 12. 28. (월) 10:00 ~ 18:00"},{"label":"서류심사 대상자 발표","value":"‘26. 12. 29. (화) 14:00"},{"label":"서류사본제출(이메일)","value":"~ ‘26. 12. 31. (목)"},{"label":"계약체결 및 원본서류제출","value":"‘27. 01. 04. (월) ~ 01. 08. (금) 10:00 ~ 17:00"}],"supplyInfo":"총 299세대 중 금회 추가모집 공공지원민간임대 1세대 (특별공급 1세대)","eligibility":[],"pdfEligibility":["만 19세 이상 39세 이하","무주택 요건 충족 (세대원 전원)","자동차가액 4,542만원 이내"],"pdfParsed":true,"tenantTypes":["청년","신혼부부"],"applyLink":"https://thesummittower.co.kr/","noticeUrl":"https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6950&menuNo=400008","attachments":[{"name":"민간_261224_노량진역_더써밋타워_청년안심주택 추가모집공고문.pdf","url":"https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=4714c994c64d4e96a0ec5b0843164447&fileSn=1","ext":"pdf"}],"pdfUrl":"https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=4714c994c64d4e96a0ec5b0843164447&fileSn=1","depositRatio":null,"homeCode":"20000531","homeUrl":"https://soco.seoul.go.kr/youth/pgm/home/yohome/view.do?menuNo=400002&homeCode=20000531","homeAddress":"서울 동작구 노량진동 54-1 더써밋타워","subway":"1호선, 9호선 노량진역 4번출구 40m","homeInfo":{"주소":"서울 동작구 노량진동 54-1 더써밋타워","주택명":"노량진역 더써밋타워","규모":"총 299 세대 (공공임대 40 세대, 공공지원민간임대 259 세대)","시행사":"코레이트노량진역청년주택전문투자형","시공사":"강남건영(주)","최초모집공고일":"2024-02-07","입주(예정)일":"2024-04-15","대표전화":"02-823-5410","홈페이지":"https://thesummittower.co.kr/"},"rentGroups":[{"supplyType":"특별공급","totalUnits":52,"units":[{"roomType":"원룸(단층형)","areaType":"17.84A","areaM2":17.84,"eligibility":"청년","units":7,"deposit":74000000,"rent":310000,"maintenance":71060},{"roomType":"원룸(단층형)","areaType":"18.30A","areaM2":18.3,"eligibility":"청년","units":18,"deposit":76000000,"rent":320000,"maintenance":72800},{"roomType":"원룸(단층형)","areaType":"19.58A","areaM2":19.58,"eligibility":"청년","units":3,"deposit":82000000,"rent":340000,"maintenance":77640},{"roomType":"1.5룸(단층형)","areaType":"33.56A","areaM2":33.56,"eligibility":"청년,신혼부부","units":4,"deposit":131000000,"rent":530000,"maintenance":132460},{"roomType":"1.5룸(단층형)","areaType":"34.72A","areaM2":34.72,"eligibility":"청년,신혼부부","units":8,"deposit":135000000,"rent":550000,"maintenance":136750},{"roomType":"2층형","areaType":"32.61B","areaM2":32.61,"eligibility":"청년,신혼부부","units":5,"deposit":129000000,"rent":520000,"maintenance":129290},{"roomType":"2층형","areaType":"32.89B","areaM2":32.89,"eligibility":"청년,신혼부부","units":5,"deposit":129000000,"rent":530000,"maintenance":131110},{"roomType":"최상층복층형","areaType":"18.08C","areaM2":18.08,"eligibility":"청년","units":2,"deposit":97000000,"rent":370000,"maintenance":72050}]},{"supplyType":"일반공급","totalUnits":207,"units":[{"roomType":"원룸(단층형)","areaType":"17.84A","areaM2":17.84,"eligibility":"청년","units":23,"deposit":92000000,"rent":380000,"maintenance":71060},{"roomType":"원룸(단층형)","areaType":"18.30A","areaM2":18.3,"eligibility":"청년","units":69,"deposit":94000000,"rent":390000,"maintenance":72800},{"roomType":"원룸(단층형)","areaType":"19.58A","areaM2":19.58,"eligibility":"청년","units":12,"deposit":100000000,"rent":420000,"maintenance":77640},{"roomType":"1.5룸(단층형)","areaType":"33.56A","areaM2":33.56,"eligibility":"청년,신혼부부","units":12,"deposit":162000000,"rent":650000,"maintenance":132460},{"roomType":"1.5룸(단층형)","areaType":"34.72A","areaM2":34.72,"eligibility":"청년,신혼부부","units":27,"deposit":166000000,"rent":680000,"maintenance":136750},{"roomType":"2층형","areaType":"32.61B","areaM2":32.61,"eligibility":"청년,신혼부부","units":3,"deposit":159000000,"rent":650000,"maintenance":129290},{"roomType":"2층형","areaType":"32.89B","areaM2":32.89,"eligibility":"청년,신혼부부","units":7,"deposit":159000000,"rent":650000,"maintenance":131110},{"roomType":"2층형","areaType":"34.46B","areaM2":34.46,"eligibility":"청년,신혼부부","units":15,"deposit":165000000,"rent":670000,"maintenance":136410},{"roomType":"2층형","areaType":"34.98B","areaM2":34.98,"eligibility":"청년,신혼부부","units":12,"deposit":168000000,"rent":680000,"maintenance":139170},{"roomType":"2층형","areaType":"36.48B","areaM2":36.48,"eligibility":"청년,신혼부부","units":4,"deposit":170000000,"rent":690000,"maintenance":144280},{"roomType":"2층형","areaType":"42.02B","areaM2":42.02,"eligibility":"청년,신혼부부","units":4,"deposit":176000000,"rent":700000,"maintenance":166420},{"roomType":"2층형","areaType":"45.96B","areaM2":45.96,"eligibility":"청년,신혼부부","units":4,"deposit":191000000,"rent":760000,"maintenance":181560},{"roomType":"최상층복층형","areaType":"17.78C","areaM2":17.78,"eligibility":"청년","units":3,"deposit":106000000,"rent":440000,"maintenance":70900},{"roomType":"최상층복층형","areaType":"18.71C","areaM2":18.71,"eligibility":"청년","units":6,"deposit":111000000,"rent":460000,"maintenance":74410},{"roomType":"최상층복층형","areaType":"18.84C","areaM2":18.84,"eligibility":"청년","units":3,"deposit":112000000,"rent":470000,"maintenance":74970},{"roomType":"최상층복층형","areaType":"19.58C","areaM2":19.58,"eligibility":"청년","units":1,"deposit":116000000,"rent":490000,"maintenance":77640},{"roomType":"최상층복층형","areaType":"22.22C","areaM2":22.22,"eligibility":"청년","units":1,"deposit":122000000,"rent":500000,"maintenance":88180},{"roomType":"최상층복층형","areaType":"24.38C","areaM2":24.38,"eligibility":"청년","units":1,"deposit":134000000,"rent":550000,"maintenance":96490}]}],"image":"images/home_20000531.jpg","views":18412,"collectedAt":"2026-12-27T21:54:12+09:00"},{"boardId":6949,"title":"[민간임대] 회기역 휘경제이스카이시티 추가모집공고","complexName":"회기역 휘경제이스카이시티","gu":"동대문구","kind":"민간","round":"추가","operator":"주식회사 휴먼타운","noticeDate":"2026-12-24","applyStart":"2026-12-28T00:00:00+09:00","applyEnd":"2026-12-28T23:00:00+09:00","applyEndSource":"content","applyPeriodText":"■청약신청 : ‘26. 12. 28. (월) 00:00 ~ 23:00","schedule":[{"label":"모집공고","value":"‘26. 12. 24. (목)"},{"label":"청약신청","value":"‘26. 12. 28. (월) 00:00 ~ 23:00"},{"label":"서류심사 대상자 발표","value":"‘26. 12. 30. (수) 16:00 예정"}],"supplyInfo":"총 99세대 중 금회 추가모집 공공지원민간임대 예비자 모집","eligibility":[],"pdfEligibility":["만 19세 이상 39세 이하","무주택 요건 충족 (세대원 전원)","자동차가액 4,542만원 이내"],"pdfParsed":true,"tenantTypes":["청년","신혼부부"],"applyLink":"https://naver.me/58qKVNVk","noticeUrl":"https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6949&menuNo=400008","attachments":[{"name":"민간_261224_회기역_휘경제이스카이시티_청년안심주택 추가모집공고문.pdf","url":"https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=12a9681e9f3d49d9acd4a412802aa80c&fileSn=1","ext":"pdf"}],"pdfUrl":"https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=12a9681e9f3d49d9acd4a412802aa80c&fileSn=1","depositRatio":null,"homeCode":"20000357","homeUrl":"https://soco.seoul.go.kr/youth/pgm/home/yohome/view.do?menuNo=400002&homeCode=20000357","homeAddress":"서울특별시 동대문구 망우로21나길6 휘경제이스카이시티","subway":"1호선, 경의중앙선, 경춘선, 회기역 2번출구 229m","homeInfo":{"주소":"서울특별시 동대문구 망우로21나길6 휘경제이스카이시티","주택명":"회기역 휘경제이스카이시티","규모":"총 99 세대 (공공임대 9 세대, 공공지원민간임대 90 세대)","시행사":"(주)휴먼타운","시공사":"(주)제이앤이건설","최초모집공고일":"2020-11-19","입주(예정)일":"2021-02-15","대표전화":"02-3390-4700","홈페이지":"https://www.hgjskycity.com"},"rentGroups":[{"supplyType":"특별공급","totalUnits":18,"units":[{"roomType":"원룸","areaType":"14D","areaM2":14,"eligibility":"청년","units":8,"deposit":82000000,"rent":340000,"maintenance":81000},{"roomType":"원룸","areaType":"17B","areaM2":17,"eligibility":"청년","units":10,"deposit":92000000,"rent":372000,"maintenance":101000}]},{"supplyType":"일반공급","totalUnits":72,"units":[{"roomType":"원룸","areaType":"17B","areaM2":17,"eligibility":"청년","units":19,"deposit":94000000,"rent":449000,"maintenance":101000},{"roomType":"원룸","areaType":"21D1","areaM2":21,"eligibility":"청년","units":2,"deposit":76010000,"rent":660000,"maintenance":131000},{"roomType":"원룸","areaType":"22G","areaM2":22,"eligibility":"청년","units":2,"deposit":95000000,"rent":602000,"maintenance":129000},{"roomType":"1.5룸","areaType":"24H","areaM2":24,"eligibility":"청년","units":2,"deposit":140000000,"rent":348000,"maintenance":142000},{"roomType":"1.5룸","areaType":"29B1","areaM2":29,"eligibility":"청년","units":7,"deposit":137000000,"rent":571000,"maintenance":169000},{"roomType":"1.5룸","areaType":"30A","areaM2":30,"eligibility":"청년,신혼부부","units":33,"deposit":166000000,"rent":473000,"maintenance":171000},{"roomType":"2룸","areaType":"32C","areaM2":32,"eligibility":"청년,신혼부부","units":7,"deposit":98760000,"rent":815000,"maintenance":184000}]}],"image":"images/home_20000357.jpg","views":17361,"collectedAt":"2026-12-27T21:54:16+09:00"},{"boardId":6948,"title":"[민간임대] 장한평역 유니트125(UNIT125) 추가모집공고","complexName":"장한평역 유니트125(UNIT125)","gu":"동대문구","kind":"민간","round":"추가","operator":"김수미","noticeDate":"2026-12-24","applyStart":"2026-12-28T09:00:00+09:00","applyEnd":"2026-12-30T00:00:00+09:00","applyEndSource":"content","applyPeriodText":"■청약신청 : ‘26. 12. 28. (월) 09:00 ~ 12. 29. (화) 24:00","schedule":[{"label":"모집공고","value":"‘26. 12. 24. (목)"},{"label":"청약신청","value":"‘26. 12. 28. (월) 09:00 ~ 12. 29. (화) 24:00"},{"label":"서류심사 대상자 발표","value":"‘26. 12. 30. (수) 12:00"},{"label":"서류사본제출(이메일)","value":"‘26. 12. 30. (수) 12:00 ~ 12. 31. (목) 18:00"}],"supplyInfo":"총 125세대 중 금회 추가모집 공공지원민간임대 2세대 (특별공급 1세대, 일반공급 1세대)","eligibility":[],"pdfEligibility":["만 19세 이상 39세 이하","무주택 요건 충족 (세대원 전원)","자동차가액 4,542만원 이내"],"pdfParsed":true,"tenantTypes":["청년","신혼부부"],"applyLink":"https://unit125.shineui.kr/","noticeUrl":"https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6948&menuNo=400008","attachments":[{"name":"민간_261224_장한평역_유니트125_청년안심주택 추가모집공고문.pdf","url":"https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=256014ba9af448d4ac982561b83fd893&fileSn=1","ext":"pdf"}],"pdfUrl":"https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=256014ba9af448d4ac982561b83fd893&fileSn=1","depositRatio":{"ratios":[30,40,50],"note":"공고문 임대조건표 기준"},"homeCode":"20000588","homeUrl":"https://soco.seoul.go.kr/youth/pgm/home/yohome/view.do?menuNo=400002&homeCode=20000588","homeAddress":"서울 동대문구 장안동 418-1 유니트125(UNIT125)","subway":"5호선 장한평역 1번출구 274m","homeInfo":{"주소":"서울 동대문구 장안동 418-1 유니트125(UNIT125)","주택명":"장한평역 유니트125(UNIT125)","규모":"총 125 세대 (공공임대 14 세대, 공공지원민간임대 111 세대)","시행사":"동서빌딩","시공사":"주식회사 신의알앤씨","최초모집공고일":"2025-12-23","입주(예정)일":"2026-02-14","대표전화":"02-2247-5799","홈페이지":"https://unit125.shineui.kr"},"rentGroups":[{"supplyType":"특별공급","totalUnits":23,"units":[{"roomType":"원룸","areaType":"18A","areaM2":18,"eligibility":"청년","units":16,"deposit":92900000,"rent":400000,"maintenance":117288},{"roomType":"원룸","areaType":"18A1","areaM2":18,"eligibility":"청년","units":3,"deposit":92900000,"rent":400000,"maintenance":116986},{"roomType":"원룸","areaType":"18B","areaM2":18,"eligibility":"청년","units":3,"deposit":92900000,"rent":400000,"maintenance":117727},{"roomType":"1.5룸","areaType":"37A1","areaM2":37,"eligibility":"청년, 신혼부부","units":1,"deposit":151500000,"rent":590000,"maintenance":241668}]},{"supplyType":"일반공급","totalUnits":88,"units":[{"roomType":"원룸","areaType":"18A","areaM2":18,"eligibility":"청년","units":50,"deposit":110300000,"rent":470000,"maintenance":117288},{"roomType":"원룸","areaType":"18A1","areaM2":18,"eligibility":"청년","units":2,"deposit":110300000,"rent":470000,"maintenance":116986},{"roomType":"원룸","areaType":"18B","areaM2":18,"eligibility":"청년","units":3,"deposit":110300000,"rent":470000,"maintenance":117727},{"roomType":"원룸(스페어스페어룸)","areaType":"22A","areaM2":22,"eligibility":"청년","units":25,"deposit":125800000,"rent":530000,"maintenance":142099},{"roomType":"1.5룸","areaType":"37A","areaM2":37,"eligibility":"청년, 신혼부부","units":6,"deposit":179900000,"rent":700000,"maintenance":241711},{"roomType":"복층","areaType":"48A","areaM2":48,"eligibility":"청년, 신혼부부","units":2,"deposit":194500000,"rent":740000,"maintenance":319442}]}],"image":"images/home_20000588.jpg","views":15568,"collectedAt":"2026-12-27T21:54:20+09:00"},{"boardId":6947,"title":"[민간임대] 천호역 천호한강청년주택 추가모집공고","complexName":"천호역 천호한강청년주택(한강리슈빌)","gu":"강동구","kind":"민간","round":"추가","operator":"㈜알이비에셋","noticeDate":"2026-12-24","applyStart":"2026-12-28T09:00:00+09:00","applyEnd":"2026-12-30T23:00:00+09:00","applyEndSource":"content","applyPeriodText":"■청약신청 : ‘26. 12. 28. (월) 09:00 ~ 12. 30. (수) 23:00","schedule":[{"label":"모집공고","value":"‘26. 12. 24. (목)"},{"label":"청약신청","value":"‘26. 12. 28. (월) 09:00 ~ 12. 30. (수) 23:00"},{"label":"서류심사 대상자 발표","value":"‘26. 12. 31. (목) 10:00"},{"label":"서류사본제출(이메일)","value":"‘27. 01. 04. (월) ~ 01. 06. (수)"},{"label":"계약체결 및 원본서류제출","value":"‘27. 01. 11. (월) ~ 01. 13. (수) 09:30 ~ 17:00"}],"supplyInfo":"총 223세대 중 금회 추가모집 공공지원민간임대 5세대 (특별공급 2세대, 일반공급 3세대)","eligibility":[],"pdfEligibility":["만 19세 이상 39세 이하","무주택 요건 충족 (세대원 전원)","자동차가액 4,542만원 이내"],"pdfParsed":true,"tenantTypes":["청년","신혼부부"],"applyLink":"https://naver.me/GkISjzrb","noticeUrl":"https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6947&menuNo=400008","attachments":[{"name":"민간_261224_천호역_천호한강청년주택_청년안심주택 추가모집공고문.pdf","url":"https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=8ba2476247174612aeb083132cb9633f&fileSn=1","ext":"pdf"}],"pdfUrl":"https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=8ba2476247174612aeb083132cb9633f&fileSn=1","depositRatio":null,"homeCode":"20000364","homeUrl":"https://soco.seoul.go.kr/youth/pgm/home/yohome/view.do?menuNo=400002&homeCode=20000364","homeAddress":"서울특별시 강동구 천호대로989 (천호동, 천호역 한강 청년주택) 천호역 한강 리슈빌","subway":"5호선, 8호선 천호역 1번출구 59m","homeInfo":{"주소":"서울특별시 강동구 천호대로989 (천호동, 천호역 한강 청년주택) 천호역 한강 리슈빌","주택명":"천호역 천호한강청년주택(한강리슈빌)","규모":"총 223 세대 (공공임대 50 세대, 공공지원민간임대 173 세대)","시행사":"㈜알이비에셋 대표 정은채","시공사":"(주)KR산업","최초모집공고일":"2021-02-01","입주(예정)일":"2021-09-01","대표전화":"02-6472-3902","홈페이지":"http://천호역세권청년주택.com"},"rentGroups":[{"supplyType":"특별공급","totalUnits":35,"units":[{"roomType":"원룸","areaType":"14A","areaM2":14,"eligibility":"청년","units":10,"deposit":49000000,"rent":295000,"maintenance":110000},{"roomType":"원룸","areaType":"14A1","areaM2":14,"eligibility":"청년","units":2,"deposit":44700000,"rent":290000,"maintenance":110000},{"roomType":"원룸","areaType":"14A2","areaM2":14,"eligibility":"청년","units":2,"deposit":44200000,"rent":316000,"maintenance":110000},{"roomType":"원룸","areaType":"19B","areaM2":19,"eligibility":"청년","units":18,"deposit":68800000,"rent":398000,"maintenance":130000},{"roomType":"원룸","areaType":"25E","areaM2":25,"eligibility":"청년","units":1,"deposit":70600000,"rent":300000,"maintenance":150000},{"roomType":"원룸","areaType":"19F","areaM2":19,"eligibility":"청년","units":1,"deposit":66700000,"rent":408000,"maintenance":150000},{"roomType":"2룸","areaType":"49H","areaM2":49,"eligibility":"청년","units":1,"deposit":200000000,"rent":270000,"maintenance":260000}]},{"supplyType":"일반공급","totalUnits":138,"units":[{"roomType":"원룸","areaType":"14A","areaM2":14,"eligibility":"청년","units":36,"deposit":56900000,"rent":329000,"maintenance":110000},{"roomType":"원룸","areaType":"14A1","areaM2":14,"eligibility":"청년","units":4,"deposit":55300000,"rent":315000,"maintenance":110000},{"roomType":"원룸","areaType":"14A2","areaM2":14,"eligibility":"청년","units":6,"deposit":51880000,"rent":330000,"maintenance":110000},{"roomType":"원룸","areaType":"19B","areaM2":19,"eligibility":"청년","units":64,"deposit":78800000,"rent":450000,"maintenance":130000},{"roomType":"원룸","areaType":"19G","areaM2":19,"eligibility":"청년","units":1,"deposit":75400000,"rent":463000,"maintenance":130000},{"roomType":"2룸","areaType":"49I","areaM2":49,"eligibility":"청년","units":1,"deposit":117000000,"rent":723000,"maintenance":260000},{"roomType":"1.5룸","areaType":"33C","areaM2":33,"eligibility":"청년, 신혼부부","units":8,"deposit":86000000,"rent":533000,"maintenance":150000},{"roomType":"1.5룸","areaType":"33D","areaM2":33,"eligibility":"청년, 신혼부부","units":18,"deposit":86700000,"rent":522000,"maintenance":150000}]}],"image":"images/home_20000364.jpg","views":18789,"collectedAt":"2026-12-27T21:54:24+09:00"}]};
+
+  var state = {
+    data: EMBEDDED,
+    tab: "open",
+    gu: "",
+    kind: "",
+    newIds: {}
+  };
+
+  /* ============ 시간 유틸 (한국 시간 기준) ============ */
+  var override = new URLSearchParams(location.search).get("now"); // 검증용: ?now=2027-01-05T10:00:00+09:00
+  function now(){
+    if (override) {
+      var t = new Date(override);
+      if (!isNaN(t.getTime())) return t;
+    }
+    return new Date();
+  }
+  function fmtKST(iso, withTime){
+    if (!iso) return "-";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    var o = { timeZone:"Asia/Seoul", year:"numeric", month:"2-digit", day:"2-digit" };
+    if (withTime) { o.hour = "2-digit"; o.minute = "2-digit"; o.hour12 = false; }
+    var s = new Intl.DateTimeFormat("ko-KR", o).format(d);
+    return s.replace(/\.$/, "").replace(/\s+/g," ").trim();
+  }
+  // 카드용 짧은 표기: "12.28(월) 09:00"
+  function fmtShort(iso, withTime){
+    if (!iso) return "-";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    var parts = new Intl.DateTimeFormat("ko-KR", {
+      timeZone:"Asia/Seoul", month:"numeric", day:"numeric", weekday:"short",
+      hour: withTime ? "2-digit" : undefined, minute: withTime ? "2-digit" : undefined, hour12:false
+    }).formatToParts(d).reduce(function(acc,p){ acc[p.type] = p.value; return acc; }, {});
+    var base = parts.month + "." + parts.day + "(" + parts.weekday + ")";
+    return withTime ? base + " " + parts.hour + ":" + parts.minute : base;
+  }
+
+  function dayDiff(iso){
+    var target = new Date(iso);
+    if (isNaN(target.getTime())) return null;
+    var dayMs = 86400000;
+    var a = Math.floor((target.getTime() + 9*3600000) / dayMs);
+    var b = Math.floor((now().getTime() + 9*3600000) / dayMs);
+    return a - b;
+  }
+  function isClosed(n){
+    if (!n.applyEnd) return true;
+    var end = new Date(n.applyEnd);
+    if (isNaN(end.getTime())) return true;
+    return end.getTime() < now().getTime();
+  }
+  function hasStarted(n){
+    if (!n.applyStart) return true;
+    var s = new Date(n.applyStart);
+    if (isNaN(s.getTime())) return true;
+    return s.getTime() <= now().getTime();
+  }
+
+  /* ============ 표시 보조 ============ */
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];
+    });
+  }
+  function won(v){
+    if (v == null || isNaN(v)) return "-";
+    var n = Number(v);
+    if (n >= 100000000) {
+      var eok = Math.floor(n / 100000000);
+      var man = Math.round((n % 100000000) / 10000);
+      return eok + "억" + (man ? " " + man.toLocaleString("ko-KR") + "만" : "");
+    }
+    if (n >= 10000) return Math.round(n / 10000).toLocaleString("ko-KR") + "만";
+    return n.toLocaleString("ko-KR");
+  }
+  function imgUrl(rel){
+    if (!rel) return null;
+    if (/^https?:/i.test(rel)) return rel;
+    return IMAGE_BASE + rel.replace(/^\.?\//, "");
+  }
+  function noticesOf(){ return (state.data && state.data.notices) || []; }
+
+  function ddayLabel(n){
+    if (isClosed(n)) return { text:"마감", cls:"done" };
+    if (!hasStarted(n)) {
+      var ds = dayDiff(n.applyStart);
+      if (ds === 0) return { text:"오늘 접수시작", cls:"hot" };
+      return { text:"접수 D-" + ds, cls:"" };
+    }
+    var de = dayDiff(n.applyEnd);
+    if (de === 0) return { text:"오늘 마감", cls:"hot" };
+    return { text:"마감 D-" + de, cls: de <= 2 ? "hot" : "" };
+  }
+
+  function rentSummary(n){
+    var units = [];
+    (n.rentGroups || []).forEach(function(g){ units = units.concat(g.units || []); });
+    var deps = units.map(function(u){ return u.deposit; }).filter(function(v){ return v; });
+    var rents = units.map(function(u){ return u.rent; }).filter(function(v){ return v; });
+    if (!deps.length) return null;
+    var dmin = Math.min.apply(null, deps), dmax = Math.max.apply(null, deps);
+    var rmin = rents.length ? Math.min.apply(null, rents) : null;
+    var rmax = rents.length ? Math.max.apply(null, rents) : null;
+    return "보증금 " + won(dmin) + (dmax !== dmin ? "~" + won(dmax) : "")
+      + (rmin != null ? " · 월세 " + won(rmin) + (rmax !== rmin ? "~" + won(rmax) : "") : "");
+  }
+
+  /* ============ 목록 렌더링 ============ */
+  function visibleList(){
+    var all = noticesOf().slice();
+    var wantClosed = state.tab === "closed";
+    var list = all.filter(function(n){
+      if (isClosed(n) !== wantClosed) return false;
+      if (state.gu && n.gu !== state.gu) return false;
+      if (state.kind && n.kind !== state.kind) return false;
+      return true;
+    });
+    list.sort(function(a,b){
+      var ta = a.applyEnd ? new Date(a.applyEnd).getTime() : 0;
+      var tb = b.applyEnd ? new Date(b.applyEnd).getTime() : 0;
+      // 진행중: 마감 임박순(오름차순) / 완료: 최근 마감순(내림차순)
+      return wantClosed ? tb - ta : ta - tb;
+    });
+    return list;
+  }
+
+  function cardHTML(n, idx){
+    var closed = isClosed(n);
+    var dd = ddayLabel(n);
+    var src = imgUrl(n.image);
+    var name = n.complexName || n.title || "청년안심주택";
+    var thumb = src
+      ? '<img src="' + esc(src) + '" alt="' + esc(name) + ' 단지 사진" loading="lazy" decoding="async"'
+        + ' onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">'
+        + '<div class="fallback" style="display:none">' + esc(name) + '</div>'
+      : '<div class="fallback">' + esc(name) + '</div>';
+
+    var badges = [];
+    if (n.kind)  badges.push('<span class="badge solid">' + esc(n.kind) + '</span>');
+    if (n.round) badges.push('<span class="badge">' + esc(n.round) + '</span>');
+    if (closed)  badges.push('<span class="badge">마감</span>');
+
+    var rs = rentSummary(n);
+    var period = (n.applyStart ? fmtShort(n.applyStart, true) : "-") + " ~ " + (n.applyEnd ? fmtShort(n.applyEnd, true) : "-");
+
+    return '<button class="card' + (closed ? " closed" : "") + (state.newIds[n.boardId] ? " is-new" : "")
+      + '" type="button" data-id="' + esc(n.boardId) + '" style="animation-delay:' + Math.min(idx * 55, 900) + 'ms">'
+      + '<div class="thumb">' + thumb
+      + '<div class="badges">' + badges.join("") + '</div>'
+      + '<span class="dday ' + dd.cls + '">' + esc(dd.text) + '</span>'
+      + '</div>'
+      + '<div class="body">'
+      + '<div class="name">' + esc(name) + '</div>'
+      + '<div class="where">' + esc(n.gu || "서울") + (n.subway ? " · " + esc(String(n.subway).split(",")[0]) : "") + '</div>'
+      + (rs ? '<div class="price">' + esc(rs) + '</div>' : "")
+      + '<div class="dates">청약 <b>' + esc(period) + '</b></div>'
+      + '</div></button>';
+  }
+
+  function render(){
+    var all = noticesOf();
+    var openCount = 0, closedCount = 0;
+    all.forEach(function(n){ isClosed(n) ? closedCount++ : openCount++; });
+    document.getElementById("cntOpen").textContent = openCount;
+    document.getElementById("cntClosed").textContent = closedCount;
+    document.getElementById("sortNote").textContent = state.tab === "closed" ? "최근 마감순" : "마감 임박순";
+
+    // 지역구 옵션
+    var sel = document.getElementById("filterGu");
+    var gus = {};
+    all.forEach(function(n){ if (n.gu) gus[n.gu] = true; });
+    var list = Object.keys(gus).sort(function(a,b){ return a.localeCompare(b, "ko"); });
+    var cur = state.gu;
+    if (sel.dataset.sig !== list.join("|")) {
+      sel.innerHTML = '<option value="">전체 지역구</option>'
+        + list.map(function(g){ return '<option value="' + esc(g) + '">' + esc(g) + '</option>'; }).join("");
+      sel.dataset.sig = list.join("|");
+    }
+    sel.value = cur;
+
+    var items = visibleList();
+    var grid = document.getElementById("grid");
+    grid.innerHTML = items.length
+      ? items.map(cardHTML).join("")
+      : '<div class="empty">조건에 맞는 공고가 없습니다.</div>';
+
+    var when = state.data && state.data.generatedAt;
+    document.getElementById("lastUpdated").textContent = when ? fmtKST(when, true) : "-";
+    var age = document.getElementById("dataAge");
+    if (when) {
+      var h = Math.floor((now().getTime() - new Date(when).getTime()) / 3600000);
+      age.textContent = h < 1 ? "방금 수집된 자료" : (h < 48 ? h + "시간 전 자료" : Math.floor(h/24) + "일 전 자료");
+    } else { age.textContent = ""; }
+  }
+
+  /* ============ 상세 모달 ============ */
+  function rentTable(n){
+    var groups = (n.rentGroups || []).filter(function(g){ return (g.units||[]).length; });
+    if (!groups.length) return "";
+    return groups.map(function(g){
+      var rows = g.units.map(function(u){
+        return "<tr>"
+          + "<td>" + esc(u.areaType || "-") + (u.roomType ? ' <span style="opacity:.6">' + esc(u.roomType) + "</span>" : "") + "</td>"
+          + '<td class="num">' + (u.areaM2 != null ? esc(u.areaM2) + "㎡" : "-") + "</td>"
+          + "<td>" + esc(u.eligibility || "-") + "</td>"
+          + '<td class="num">' + (u.units != null ? esc(u.units) + "세대" : "-") + "</td>"
+          + '<td class="num">' + won(u.deposit) + "</td>"
+          + '<td class="num">' + won(u.rent) + "</td>"
+          + '<td class="num">' + (u.maintenance ? won(u.maintenance) : "-") + "</td>"
+          + "</tr>";
+      }).join("");
+      return '<div class="grp">' + esc(g.supplyType) + (g.totalUnits != null ? " · 총 " + esc(g.totalUnits) + "세대" : "") + "</div>"
+        + '<div class="tablewrap"><table>'
+        + "<thead><tr><th>타입</th><th>전용면적</th><th>신청자격</th><th>세대수</th><th>보증금</th><th>월세</th><th>관리비</th></tr></thead>"
+        + "<tbody>" + rows + "</tbody></table></div>";
+    }).join("");
+  }
+
+  function openSheet(id){
+    var n = noticesOf().filter(function(x){ return String(x.boardId) === String(id); })[0];
+    if (!n) return;
+    var closed = isClosed(n);
+    var src = imgUrl(n.image);
+    var name = n.complexName || n.title;
+
+    var hero = src
+      ? '<img src="' + esc(src) + '" alt="' + esc(name) + ' 단지 사진"'
+        + ' onerror="this.style.display=\'none\';this.insertAdjacentHTML(\'afterend\',\'<div class=&quot;fallback&quot; style=&quot;display:flex&quot;>' + esc(name).replace(/'/g,"") + '</div>\')">'
+      : '<div class="fallback" style="display:flex">' + esc(name) + '</div>';
+
+    var info = [];
+    if (n.kind)   info.push(["공급 유형", n.kind + "임대" + (n.round ? " · " + n.round + "모집" : "")]);
+    if (n.gu)     info.push(["지역", n.gu + (n.homeAddress ? " · " + n.homeAddress : "")]);
+    if (n.subway) info.push(["교통", n.subway]);
+    if (n.supplyInfo) info.push(["모집 세대수", n.supplyInfo]);
+    else if (n.homeInfo && n.homeInfo["규모"]) info.push(["단지 규모", n.homeInfo["규모"]]);
+    if (n.operator) info.push(["사업주체", n.operator]);
+    if (n.noticeDate) info.push(["공고일", n.noticeDate]);
+    info.push(["청약 기간", (n.applyStart ? fmtKST(n.applyStart, true) : "-") + " ~ " + (n.applyEnd ? fmtKST(n.applyEnd, true) : "-")]);
+
+    var ratioHTML = "";
+    if (n.depositRatio && n.depositRatio.ratios && n.depositRatio.ratios.length) {
+      ratioHTML = '<div class="sec"><h3>보증금 비율</h3>'
+        + n.depositRatio.ratios.map(function(r){ return '<span class="pill">' + esc(r) + "%</span>"; }).join("")
+        + '<div class="hint" style="margin-top:8px">' + esc(n.depositRatio.note || "")
+        + ' — 비율에 따른 정확한 금액은 공고문을 확인하세요.</div></div>';
+    }
+
+    var rt = rentTable(n);
+    var rentHTML = rt
+      ? '<div class="sec"><h3>평수별 임대 조건</h3>' + rt
+        + '<div class="hint" style="margin-top:9px">단지 공개 정보 기준입니다. 이번 모집분의 정확한 금액은 공고문 PDF를 확인하세요.</div></div>'
+      : '<div class="sec"><h3>평수별 임대 조건</h3><div class="hint">이 공고에서는 평수·보증금·월세 정보를 자동으로 확인하지 못했습니다. 아래 <b>공고문 보기</b>에서 확인하세요.</div></div>';
+
+    var elig = (n.pdfEligibility || []).concat(n.eligibility || []);
+    var eligHTML = "";
+    if (elig.length || (n.tenantTypes || []).length) {
+      eligHTML = '<div class="sec"><h3>신청 자격</h3>'
+        + ((n.tenantTypes || []).length ? n.tenantTypes.map(function(t){ return '<span class="pill">' + esc(t) + "</span>"; }).join("") : "")
+        + (elig.length ? '<ul class="plain" style="margin-top:8px">' + elig.map(function(e){ return "<li>" + esc(e) + "</li>"; }).join("") + "</ul>" : "")
+        + '<div class="hint" style="margin-top:9px">소득·자산 세부 기준은 공고문 원문을 확인하세요.</div></div>';
+    } else {
+      eligHTML = '<div class="sec"><h3>신청 자격</h3><div class="hint">자동으로 확인하지 못했습니다. 아래 <b>공고문 보기</b>에서 확인하세요.</div></div>';
+    }
+
+    var sched = (n.schedule || []);
+    var schedHTML = sched.length
+      ? '<div class="sec"><h3>전체 일정</h3><dl class="kv">'
+        + sched.map(function(s){ return "<dt>" + esc(s.label) + "</dt><dd>" + esc(s.value) + "</dd>"; }).join("")
+        + "</dl></div>"
+      : "";
+
+    var sheet = document.getElementById("sheet");
+    sheet.className = "sheet" + (closed ? " closed" : "");
+    sheet.innerHTML =
+      '<div class="sheet-hero">' + hero
+      + '<button class="sheet-close" type="button" id="sheetClose" aria-label="닫기">×</button>'
+      + (closed ? '<span class="dday done" style="left:12px;right:auto;bottom:12px">마감</span>' : "")
+      + "</div>"
+      + '<div class="sheet-body">'
+      + '<h2 id="sheetTitle">' + esc(name) + "</h2>"
+      + '<p class="loc">' + esc(n.title || "") + "</p>"
+      + '<div class="sec"><h3>기본 정보</h3><dl class="kv">'
+      + info.map(function(p){ return "<dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd>"; }).join("")
+      + "</dl></div>"
+      + rentHTML
+      + ratioHTML
+      + eligHTML
+      + schedHTML
+      + '<div class="links">'
+      + '<a class="lk primary" href="' + esc(n.noticeUrl || "#") + '" target="_blank" rel="noopener noreferrer">공고 보기</a>'
+      + '<a class="lk ghost" href="' + esc(n.applyLink || "#") + '" target="_blank" rel="noopener noreferrer"'
+        + (n.applyLink ? "" : ' aria-disabled="true"') + ">청약 사이트 가기</a>"
+      + '<a class="lk ghost" href="' + esc(n.pdfUrl || "#") + '" target="_blank" rel="noopener noreferrer"'
+        + (n.pdfUrl ? "" : ' aria-disabled="true"') + ">공고문 PDF</a>"
+      + "</div></div>";
+
+    var ovl = document.getElementById("ovl");
+    ovl.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("sheetClose").focus();
+  }
+
+  function closeSheet(){
+    document.getElementById("ovl").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  /* ============ 업데이트 ============ */
+  function showNotice(msg, kind){
+    var el = document.getElementById("notice");
+    el.textContent = msg;
+    el.className = "notice show " + (kind || "ok");
+    clearTimeout(showNotice._t);
+    showNotice._t = setTimeout(function(){ el.className = "notice"; }, 7000);
+  }
+
+  function update(){
+    var btn = document.getElementById("btnUpdate");
+    if (btn.disabled) return;
+    btn.disabled = true;
+    btn.classList.add("loading");
+    btn.querySelector(".txt").textContent = "불러오는 중";
+
+    var url = DATA_URL + (DATA_URL.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now();
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, 15000);
+
+    // 사용자 지정 헤더를 붙이면 CORS preflight(OPTIONS)가 생겨 file:// 에서 막힌다.
+    // 캐시 회피는 no-store + 쿼리스트링으로만 처리한다(단순 요청 유지).
+    fetch(url, { cache: "no-store", mode: "cors", signal: ctrl.signal })
+      .then(function(res){
+        if (!res.ok) throw new Error("서버 응답 " + res.status);
+        return res.json();
+      })
+      .then(function(fresh){
+        clearTimeout(timer);
+        if (!fresh || !Array.isArray(fresh.notices)) throw new Error("데이터 형식이 올바르지 않습니다");
+
+        var before = {};
+        noticesOf().forEach(function(n){ before[n.boardId] = true; });
+        var added = fresh.notices.filter(function(n){ return !before[n.boardId]; });
+
+        state.data = fresh;
+        state.newIds = {};
+        added.forEach(function(n){ state.newIds[n.boardId] = true; });
+        render();
+
+        if (added.length) {
+          showNotice("새 공고 " + added.length + "건을 불러왔습니다.", "ok");
+        } else {
+          showNotice("새 공고 없음 · 최신 상태입니다.", "ok");
+        }
+      })
+      .catch(function(err){
+        clearTimeout(timer);
+        var reason = err && err.name === "AbortError"
+          ? "응답이 없어 시간이 초과되었습니다"
+          : (err && err.message) || "알 수 없는 오류";
+        // 기존 화면은 그대로 두고 이유만 표시
+        showNotice("업데이트 실패 — " + reason + " (인터넷 연결을 확인해 주세요. 기존 자료를 그대로 보여 줍니다.)", "warn");
+      })
+      .then(function(){
+        btn.disabled = false;
+        btn.classList.remove("loading");
+        btn.querySelector(".txt").textContent = "업데이트";
+      });
+  }
+
+  /* ============ 이벤트 ============ */
+  document.getElementById("btnUpdate").addEventListener("click", update);
+
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
+    t.addEventListener("click", function(){
+      state.tab = t.dataset.tab;
+      Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(x){
+        x.setAttribute("aria-selected", String(x === t));
+      });
+      render();
+    });
+  });
+
+  document.getElementById("filterGu").addEventListener("change", function(e){
+    state.gu = e.target.value; render();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(b){
+    b.addEventListener("click", function(){
+      state.kind = b.dataset.kind;
+      Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(x){
+        x.setAttribute("aria-pressed", String(x === b));
+      });
+      render();
+    });
+  });
+
+  document.getElementById("grid").addEventListener("click", function(e){
+    var card = e.target.closest(".card");
+    if (card) openSheet(card.dataset.id);
+  });
+
+  document.getElementById("ovl").addEventListener("click", function(e){
+    if (e.target.id === "ovl" || e.target.id === "sheetClose") closeSheet();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") closeSheet();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
